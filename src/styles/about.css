@@ -19,12 +19,7 @@
 }
 
 .about-hero-description {
-    position: absolute;
-
-    bottom: 45px;
-    left: var(--padding-container-x);
-
-    margin: 0;
+    margin: 24px 0 0;
 }
 
 /* ========================================
@@ -32,10 +27,6 @@
 ======================================== */
 
 .about-layout {
-    max-width: 1200px;
-
-    margin: 0 auto;
-
     padding: 130px var(--padding-container-x);
 
     display: grid;
@@ -284,24 +275,23 @@
 }
 /* Comfortable typography for profile and timeline. */
 .about-hero {
-    min-height: 400px;
-    padding-top: 120px;
+    min-height: 0;
+    padding: var(--padding-header-top) var(--padding-container-x) var(--padding-header-bottom);
 }
 
 .about-hero h1 {
     margin-top: 36px;
-    font-size: clamp(56px, 9vw, 112px);
+    font-size: var(--font-page-heading-size);
 }
 
 .about-hero-description {
-    max-width: calc(100% - 48px);
+    max-width: 60ch;
     font-size: 16px;
 }
 
 .about-layout {
-    gap: 64px;
-    padding-top: 80px;
-    padding-bottom: 80px;
+    gap: clamp(24px, 5vw, 64px);
+    padding-block: var(--padding-section-edge) 80px;
 }
 
 .section-title {

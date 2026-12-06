@@ -3,13 +3,13 @@
 ======================================== */
 
 .works-page-header {
-    padding: 130px var(--padding-container-x) 56px;
+    padding: var(--padding-header-top) var(--padding-container-x) var(--padding-header-bottom);
     border-bottom: 1px solid var(--color-border);
 }
 
 .works-page-header h1 {
     margin: 40px 0 24px;
-    font-size: clamp(56px, 9vw, 112px);
+    font-size: var(--font-page-heading-size);
 }
 
 .works-page-header p {
@@ -22,9 +22,9 @@
 
 .works-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 40px 20px;
-    padding: 56px var(--padding-container-x) 100px;
+    padding: var(--padding-section-edge) var(--padding-container-x) 96px;
 }
 
 .work-card {
@@ -38,7 +38,6 @@
     aspect-ratio: 1 / 1;
     object-fit: cover;
     background: #eeeeee;
-    transition: opacity 0.25s ease;
 }
 
 .work-card-heading {
@@ -64,8 +63,9 @@
     overflow-wrap: anywhere;
 }
 
-.work-card:hover img {
-    opacity: 0.8;
+.work-card:is(:hover, :focus-visible) h2 {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 /* ========================================
@@ -79,11 +79,6 @@
 }
 
 @media (max-width: 600px) {
-    .works-page-header {
-        padding-top: 108px;
-        padding-bottom: 36px;
-    }
-
     .works-page-header .hero-caption-row {
         flex-wrap: wrap;
         gap: 12px;
@@ -98,11 +93,5 @@
 
     .work-card-heading h2 {
         font-size: 14px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .work-card img {
-        transition: none;
     }
 }

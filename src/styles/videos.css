@@ -1,12 +1,12 @@
 .videos-header {
-    padding: 130px var(--padding-container-x) 48px;
+    padding: var(--padding-header-top) var(--padding-container-x) var(--padding-header-bottom);
     border-bottom: 1px solid var(--color-border);
 }
 
 .videos-header h1 {
     display: block;
     margin: 0 0 24px;
-    font-size: clamp(56px, 9vw, 112px);
+    font-size: var(--font-page-heading-size);
 }
 
 .videos-grid {
@@ -14,7 +14,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px 24px;
     margin: 0;
-    padding: 48px var(--padding-container-x) 96px;
+    padding: var(--padding-section-edge) var(--padding-container-x) 96px;
     list-style: none;
 }
 
@@ -54,7 +54,7 @@
 }
 
 .videos-message {
-    padding: 48px var(--padding-container-x) 96px;
+    padding: var(--padding-section-edge) var(--padding-container-x) 96px;
 }
 
 @media (max-width: 800px) {
@@ -62,7 +62,6 @@
 }
 
 @media (max-width: 600px) {
-    .videos-header { padding-top: 108px; }
     .videos-grid {
         grid-template-columns: 1fr;
         padding-top: 32px;

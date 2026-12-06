@@ -11,6 +11,11 @@
     grid-column: 1 / -1;
 }
 
+.hero-bottom a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 .hero-main {
     align-self: center;
     min-width: 0;
@@ -61,7 +66,7 @@
 }
 
 .works {
-    background: #f0f0f0;
+    background: var(--texture-matte) var(--color-bg);
 }
 
 .works-heading {

@@ -9,6 +9,18 @@
     color: var(--color-text-sub);
 }
 
+/* 各ページの冒頭に共通する背景と文字色 */
+:is(.hero, .about-hero, .works-page-header, .work-header, .blog-header, .videos-header) {
+    --color-text-main: var(--color-feature-text);
+    --color-text-sub: var(--color-feature-text-sub);
+    --color-border: var(--color-feature-border);
+    color: var(--color-text-main);
+    background-color: var(--color-feature-bg);
+    background-image:
+        linear-gradient(90deg, var(--color-feature-bg) 25%, transparent 100%),
+        repeating-linear-gradient(135deg, transparent 0 11px, var(--color-feature-pattern) 11px 12px);
+}
+
 /* ページ上部・下部の補助ラベル */
 .hero-caption {
     font-size: 12px;

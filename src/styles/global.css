@@ -1,9 +1,15 @@
 :root {
     /* Colors */
     --color-bg: #fafafa;
+    --texture-matte: radial-gradient(ellipse at 10% 0%, #fff 5%, #fafafa 54%, #ededed 100%);
     --color-text-main: #202020;
     --color-text-sub: #595959;
     --color-border: #d8d8d8;
+    --color-feature-bg: #171717;
+    --color-feature-pattern: #353535;
+    --color-feature-text: #fafafa;
+    --color-feature-text-sub: #c4c4c4;
+    --color-feature-border: #505050;
 
     /* Typography */
     --font-heading-weight: 700;
@@ -16,6 +22,10 @@
 
     /* Layout / Spacing */
     --padding-container-x: max(24px, calc((100vw - 1200px) / 2));
+    --padding-header-top: clamp(108px, 10vw, 136px);
+    --padding-header-bottom: clamp(36px, 5vw, 64px);
+    --padding-section-edge: clamp(36px, 5vw, 64px);
+    --font-page-heading-size: clamp(50px, 9vw, 112px);
 }
 
 * {
@@ -30,7 +40,7 @@ html {
 body {
     margin: 0;
 
-    background: var(--color-bg);
+    background: var(--texture-matte) var(--color-bg);
     color: var(--color-text-main);
 
     font-family:

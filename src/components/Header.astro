@@ -1,5 +1,8 @@
 ---
 import "../styles/components.css";
+
+const links = [["About", "/about/"], ["Works", "/works/"], ["Blog", "/blog/"], ["Videos", "/videos/"]];
+const path = Astro.url.pathname;
 ---
 
 <header class="navbar">
@@ -7,10 +10,11 @@ import "../styles/components.css";
         <a href="/">KIKU</a>
     </div>
 
-    <nav class="navbar-menu quiet-links">
-        <a href="/about/">About</a>
-        <a href="/works/">Works</a>
-        <a href="/blog/">Blog</a>
-        <a href="/videos/">Videos</a>
+    <nav class="navbar-menu quiet-links" aria-label="メインナビゲーション">
+        {links.map(([label, href]) => (
+            <a href={href} aria-current={path === href ? "page" : path.startsWith(href) ? "location" : undefined}>
+                {label}
+            </a>
+        ))}
     </nav>
 </header>
