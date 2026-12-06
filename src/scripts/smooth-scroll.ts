@@ -1,4 +1,6 @@
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const easingTime = 125;
+const maxFrameInterval = 32;
 let frame = 0;
 let target = 0;
 let position = 0;
@@ -18,8 +20,9 @@ function animate(time: number) {
     }
 
     const remaining = target - position;
-    const finished = Math.abs(remaining) <= 1;
-    const progress = 1 - Math.exp(-(time - lastTime) / 85);
+    const finished = Math.abs(remaining) <= 0.5;
+    const elapsed = Math.max(0, Math.min(time - lastTime, maxFrameInterval));
+    const progress = 1 - Math.exp(-elapsed / easingTime);
     position = finished ? target : position + remaining * progress;
     window.scrollTo({ top: position, behavior: "instant" });
     lastPosition = window.scrollY;
