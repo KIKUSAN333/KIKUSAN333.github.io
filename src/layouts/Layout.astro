@@ -1,7 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import SiteIntro from "../components/SiteIntro.astro";
+import LightningMark from "../components/LightningMark.astro";
 import "../styles/global.css";
 import "../styles/shared.css";
 import "../styles/animations.css";
@@ -18,13 +18,11 @@ const { title } = Astro.props;
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/jpeg" href="/images/icons/icon.jpg" />
+    <link rel="icon" type="image/png" href="/images/icons/icon.png" />
     <title>KIKU | {title}</title>
 </head>
 
 <body>
-
-    <SiteIntro />
 
     <Header />
 
@@ -33,6 +31,10 @@ const { title } = Astro.props;
     </main>
 
     <Footer />
+    <LightningMark />
 
+    <script>
+        import "../scripts/smooth-scroll";
+    </script>
 </body>
 </html>

@@ -21,7 +21,7 @@
 
     position: relative;
 
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--print-line);
 }
 
 .work-header-top {
@@ -138,7 +138,7 @@
 .work-meta li {
     padding: 7px 10px;
 
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--print-line);
 
     color: var(--color-text-sub);
 
@@ -185,7 +185,7 @@
 
     padding-top: 30px;
 
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--print-line);
 
     font-size: clamp(35px, 5vw, 60px);
 }
@@ -254,7 +254,7 @@
 
     background: var(--color-bg);
 
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--print-line);
 }
 
 .work-content pre code {
@@ -278,7 +278,7 @@
 
     padding-top: 30px;
 
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--print-line);
 }
 
 .back-link {

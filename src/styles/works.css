@@ -2,42 +2,32 @@
    Works Header
 ======================================== */
 
-.works-page-header {
-    padding: 130px var(--padding-container-x) 56px;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.works-page-header h1 {
-    margin: 40px 0 24px;
-    font-size: clamp(56px, 9vw, 112px);
-}
-
-.works-page-header p {
-    margin-bottom: 0;
-}
-
 /* ========================================
    Works Grid
 ======================================== */
 
 .works-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 40px 20px;
-    padding: 56px var(--padding-container-x) 100px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 5vw, 62px) clamp(16px, 3vw, 40px);
+    padding: clamp(28px, 5vw, 56px) var(--padding-container-x) clamp(64px, 8vw, 104px);
 }
 
 .work-card {
-    display: block;
+    display: flex;
+    flex-direction: column;
     min-width: 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--print-line);
 }
 
 .work-card img {
     display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
+    width: calc(100% - 2 * var(--image-frame-inset));
+    margin: var(--image-frame-inset) var(--image-frame-inset) 0;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    background: #eeeeee;
+    background: #dedbd3;
     transition: opacity 0.25s ease;
 }
 
@@ -51,7 +41,7 @@
 
 .work-card-heading h2 {
     margin: 0;
-    font-size: 16px;
+    font-size: clamp(16px, 2vw, 24px);
     font-weight: 600;
     line-height: 1.6;
     overflow-wrap: anywhere;
@@ -72,32 +62,15 @@
    Tablet / Mobile
 ======================================== */
 
-@media (max-width: 1000px) {
+@media (max-width: 850px) {
     .works-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 600px) {
-    .works-page-header {
-        padding-top: 108px;
-        padding-bottom: 36px;
-    }
-
-    .works-page-header .hero-caption-row {
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
     .works-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 32px 16px;
-        padding-top: 36px;
-        padding-bottom: 72px;
-    }
-
-    .work-card-heading h2 {
-        font-size: 14px;
+        grid-template-columns: 1fr;
     }
 }
 

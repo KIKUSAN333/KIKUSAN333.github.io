@@ -1,343 +1,142 @@
-/* ========================================
-   About Hero
-======================================== */
-
-.about-hero {
-    min-height: 520px;
-
-    padding: 80px var(--padding-container-x) 70px;
-
-    border-bottom: 1px solid var(--color-border);
-
-    position: relative;
+.about-page {
+    background: #f8f6f0;
 }
 
-.about-hero h1 {
-    margin: 130px 0 0;
-
-    font-size: clamp(80px, 15vw, 190px);
+.about-next {
+    text-align: right;
 }
 
-.about-hero-description {
-    position: absolute;
-
-    bottom: 45px;
-    left: var(--padding-container-x);
-
-    margin: 0;
+.about-page .text-link {
+    color: var(--print-ink);
+    border-color: var(--print-ink);
+    flex-shrink: 0;
 }
 
-/* ========================================
-   About Layout
-======================================== */
-
-.about-layout {
-    max-width: 1200px;
-
-    margin: 0 auto;
-
-    padding: 130px 24px;
-
+.about-details {
     display: grid;
-
-    grid-template-columns:
-        minmax(0, 1.5fr)
-        minmax(280px, 0.7fr);
-
-    gap: 120px;
-
-    align-items: start;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(32px, 7vw, 108px);
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: clamp(55px, 8vw, 112px) clamp(24px, 7vw, 100px);
 }
 
-.about-main {
-    min-width: 0;
+.about-activities {
+    display: grid;
+    gap: clamp(48px, 7vw, 92px);
 }
-
-/* ========================================
-   Section
-======================================== */
 
 .about-section {
-    margin-bottom: 140px;
+    padding-top: 16px;
+    border-top: 1px solid var(--print-line);
 }
 
-/* ========================================
-   Profile
-======================================== */
-
-.profile {
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 50px;
-
-    align-items: start;
+.about-section .hero-caption {
+    margin: 0 0 12px;
+    color: var(--print-ink);
 }
 
-.profile-icon {
-    width: 140px;
-    height: 140px;
-
-    overflow: hidden;
-
-    border-radius: 50%;
+.about-section h2 {
+    margin: 0 0 24px;
+    font-size: clamp(26px, 3.4vw, 46px);
 }
 
-.profile-icon img {
-    filter: grayscale(100%);
+.about-section .body-copy {
+    max-width: 53ch;
 }
 
-/* ========================================
-   Section Title
-======================================== */
-
-.section-title {
-    --section-heading-line-height: 0.82;
-    --section-heading-weight: var(--font-heading-weight);
-    margin: 0 0 45px;
-
-    font-size: clamp(50px, 7vw, 90px);
+.about-section .body-copy p:last-child {
+    margin-bottom: 0;
 }
 
-.section-text {
-    max-width: 650px;
+.about-section .text-link {
+    margin-top: 24px;
 }
 
-/* ========================================
-   Skills
-======================================== */
-
-.skills-group {
-    margin-bottom: 70px;
-}
-
-.skills-group h3 {
-    margin: 0 0 20px;
-
-    font-size: 11px;
-
-    font-weight: 600;
-
-    color: var(--color-text-sub);
-
-    letter-spacing: 0.14em;
-}
-
-.skills-group img {
-    display: block;
-
-    max-width: 100%;
-
-    height: auto;
-
-    margin-bottom: 20px;
-}
-
-.skills-group p {
-    max-width: 650px;
-
+.about-skills,
+.timeline-list {
     margin: 0;
+    padding: 0;
+}
 
-    color: var(--color-text-sub);
+.about-skills > div {
+    padding-block: 14px;
+    border-bottom: 1px solid var(--print-line);
+}
 
-    font-size: 12px;
+.about-skills dt,
+.timeline-item time {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--print-ink);
+}
 
+.about-skills dd,
+.timeline-item p {
+    margin: 4px 0 0;
+    font-size: 14px;
     line-height: 1.8;
+    color: var(--color-text-sub);
 }
 
-/* ========================================
-   Timeline
-======================================== */
-
-.timeline-section {
-    position: sticky;
-
-    top: 100px;
-
-    align-self: start;
+.about-skills img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 12px 0;
 }
 
-.timeline {
+.timeline-list {
     position: relative;
-
-    padding-left: 30px;
+    list-style: none;
+    padding-left: 22px;
 }
 
-.timeline::before {
+.timeline-list::before {
     content: "";
-
     position: absolute;
-
-    top: 5px;
-    bottom: 0;
-
-    left: 4px;
-
+    inset: .6em auto .6em 4px;
     width: 1px;
-
-    background: var(--color-border);
+    background: var(--print-line);
 }
 
 .timeline-item {
     position: relative;
-
     display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 28px;
+}
 
-    grid-template-columns: 45px 1fr;
-
-    gap: 20px;
-
-    margin-bottom: 55px;
+.timeline-item:last-child {
+    padding-bottom: 0;
 }
 
 .timeline-item::before {
     content: "";
-
     position: absolute;
-
-    left: -30px;
-
-    top: 5px;
-
-    width: 9px;
-    height: 9px;
-
-    border-radius: 50%;
-
-    background: var(--color-text-sub);
+    top: .6em;
+    left: -21px;
+    width: 7px;
+    height: 7px;
+    background: var(--print-ink);
+    transform: translateY(-50%) rotate(45deg);
 }
 
 .timeline-item time {
-    font-size: 10px;
-
-    color: var(--color-text-sub);
-
-    letter-spacing: var(--letter-spacing-meta);
-}
-
-.timeline-item h3 {
-    margin: 0 0 8px;
-
-    font-size: 16px;
-
-    line-height: 1.2;
-
-    font-weight: 600;
-}
-
-.timeline-item p {
-    margin: 0;
-
-    color: var(--color-text-sub);
-
-    font-size: 12px;
-
-    line-height: 1.8;
-}
-
-/* ========================================
-   Mobile
-======================================== */
-
-@media (max-width: 800px) {
-    .about-hero {
-        min-height: 450px;
-
-        padding-top: 50px;
-    }
-
-    .about-hero h1 {
-        margin-top: 120px;
-    }
-
-    .about-layout {
-        grid-template-columns: 1fr;
-
-        gap: 80px;
-
-        padding-top: 90px;
-    }
-
-    .timeline-section {
-        position: static;
-    }
-
-    .profile {
-        grid-template-columns: 1fr;
-
-        gap: 30px;
-    }
-
-    .profile-icon {
-        width: 100px;
-        height: 100px;
-    }
-
-    .profile-text h2 {
-        margin-bottom: 35px;
-    }
-
-    .about-section {
-        margin-bottom: 100px;
-    }
-}
-/* Comfortable typography for profile and timeline. */
-.about-hero {
-    min-height: 400px;
-    padding-top: 120px;
-}
-
-.about-hero h1 {
-    margin-top: 36px;
-    font-size: clamp(56px, 9vw, 112px);
-}
-
-.about-hero-description {
-    max-width: calc(100% - 48px);
-    font-size: 16px;
-}
-
-.about-layout {
-    gap: 64px;
-    padding-top: 80px;
-    padding-bottom: 80px;
-}
-
-.section-title {
-    --section-heading-line-height: 1.2;
-    font-size: clamp(36px, 4vw, 56px);
-}
-
-.skills-group h3, .timeline-item time {
-    font-size: 13px;
-}
-
-.skills-group p, .timeline-item p {
-    font-size: 15px;
-    line-height: 1.9;
-}
-
-.timeline-item h3 {
-    line-height: 1.6;
-}
-
-.timeline-item {
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 16px;
-}
-
-.timeline-item time {
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 
-@media (max-width: 1000px) {
-    .about-layout {
+.timeline-item h3 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+@media (max-width: 740px) {
+    .about-details {
         grid-template-columns: 1fr;
+        gap: 56px;
     }
-
-    .timeline-section {
-        position: static;
-    }
-
 }

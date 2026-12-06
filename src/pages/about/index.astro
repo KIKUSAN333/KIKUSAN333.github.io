@@ -2,219 +2,104 @@
 import Layout from "../../layouts/Layout.astro";
 import timeline from "../../data/timeline.json";
 import "../../styles/about.css";
+
+const skills = [
+    {
+        label: "EXPERIENCED",
+        icons: "blender,cpp,cs,git,github,latex,md,unity,ubuntu,visualstudio,vscode,windows",
+        tools: "Blender · C++ · C# · Git · GitHub · LaTeX · Markdown · Unity · Ubuntu · Visual Studio · VS Code · Windows",
+    },
+    {
+        label: "FAMILIAR",
+        icons: "arduino,astro,c,css,django,docker,eclipse,gitlab,html,java,js,py,r,ts,unreal",
+        tools: "Arduino · Astro · C · CSS · Django · Docker · Eclipse · GitLab · HTML · Java · JavaScript · Python · R · TypeScript · Unreal Engine",
+    },
+];
 ---
 
 <Layout title="About">
-
-    <section class="about-hero">
-
-        <div class="about-hero-top hero-caption hero-caption-row enter-label">
-            <span>01 — ABOUT</span>
-            <span>KIKU / 2026</span>
-        </div>
-
-        <h1 class="display-heading">
-            <span class="enter-title">ABOUT</span>
-            <br />
-            <span class="enter-title text-muted">ME.</span>
-        </h1>
-
-        <p class="about-hero-description hero-caption enter-label enter-late">
-            GAME DEVELOPER / HCI RESEARCHER
-        </p>
-
-    </section>
-
-
-    <section class="about-layout">
-
-        <!-- Left -->
-        <div class="about-main">
-
-            <!-- Profile -->
-            <section class="about-section profile-section">
-
-                <div class="section-label">
-                    <span>01</span>
-                    <span>PROFILE</span>
+    <div class="about-page">
+        <section class="hero print-paper" aria-labelledby="about-title">
+            <div class="hero-frame print-frame">
+                <div class="print-corners" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
                 </div>
 
-                <div class="profile">
+                <div class="hero-caption hero-caption-row enter-label">
+                    <span>ABOUT</span>
+                    <span>GAME DEVELOPMENT / HCI</span>
+                </div>
 
-                    <h2 class="section-title section-heading">
-                        自己紹介
-                    </h2>
-
-                    <div class="profile-icon">
-                        <img
-                            class="image-cover" src="/images/icons/icon.jpg"
-                            alt="KIKU"
-                        />
+                <div class="about-profile">
+                    <div class="about-intro">
+                        <h1 id="about-title" class="about-name display-heading">KIKU</h1>
+                        <p class="about-bio">山梨大学でコンピュータ理工学を学びながら、ゲームを作り、人とコンピュータの関わり方を研究しています。</p>
                     </div>
 
-                    <div class="profile-text body-copy">
-
-                        <p>
-                            KIKU（キク）といいます。
-                        </p>
-
-                        <p>
-                            山梨大学でコンピュータ理工学を学びながら、
-                            ゲーム制作やHCIについて研究しています。
-                        </p>
-
-                        <p>
-                            ゲーム制作と研究の両方を通して、
-                            人とコンピュータの関わり方について考えています。
-                        </p>
-
+                    <div class="hero-image enter-image">
+                        <img class="image-cover" src="/images/icons/icon.png" alt="" width="4961" height="3508" fetchpriority="high" />
                     </div>
-
                 </div>
 
-            </section>
-
-
-            <!-- Game Development -->
-            <section class="about-section">
-
-                <div class="section-label">
-                    <span>02</span>
-                    <span>GAME DEVELOPMENT</span>
+                <div class="about-next hero-caption enter-label enter-late">
+                    <a href="#activities" class="hero-scroll">制作と研究 <span aria-hidden="true">↓</span></a>
                 </div>
+            </div>
+        </section>
 
-                <h2 class="section-title section-heading">
-                    ゲーム制作
-                </h2>
+        <div class="about-details" id="activities">
+            <div class="about-activities">
+                <section class="about-section" aria-labelledby="game-title">
+                    <p class="hero-caption">GAME DEVELOPMENT</p>
+                    <h2 id="game-title" class="section-heading">ゲーム制作</h2>
+                    <div class="body-copy">
+                        <p>遊びのアイデアを形にしています。</p>
+                    </div>
+                    <a href="/works/" class="text-link">制作した作品を見る <span aria-hidden="true">↗</span></a>
+                </section>
 
-                <div class="section-text body-copy">
+                <section class="about-section" aria-labelledby="research-title">
+                    <p class="hero-caption">RESEARCH</p>
+                    <h2 id="research-title" class="section-heading">HCIの研究</h2>
+                    <div class="body-copy">
+                        <p>山梨大学で、ジェスチャ入力に関する研究をしています。</p>
+                    </div>
+                </section>
 
-                    <p>
-                        UnityとC#を中心にゲーム制作を行っています。
-                        アイデアの企画から実装まで、一通りの工程に取り組んでいます。
-                    </p>
-
-                    <p>
-                        プログラミングだけでなく、3DモデリングやUIデザイン、
-                        レベルデザインなど、ゲームを構成する様々な要素にも取り組んでいます。
-                    </p>
-
-                </div>
-
-            </section>
-
-
-            <!-- Research -->
-            <section class="about-section">
-
-                <div class="section-label">
-                    <span>03</span>
-                    <span>RESEARCH</span>
-                </div>
-
-                <h2 class="section-title section-heading">
-                    研究テーマ
-                </h2>
-
-                <div class="section-text body-copy">
-
-                    <p>
-                        HCI（Human-Computer Interaction）を中心に研究しています。
-                    </p>
-
-                    <p>
-                        特にVRや視線を利用したインタラクションに興味があり、
-                        人がコンピュータとどのように関わるのかを探求しています。
-                    </p>
-
-                </div>
-
-            </section>
-
-
-            <!-- Skills -->
-            <section class="about-section skills-section">
-
-                <div class="section-label">
-                    <span>04</span>
-                    <span>SKILLS</span>
-                </div>
-
-
-                <div class="skills-group">
-
-                    <h3>EXPERIENCED</h3>
-
-                    <img
-                        src="https://skillicons.dev/icons?i=blender,cpp,cs,git,github,latex,md,unity,ubuntu,visualstudio,vscode,windows"
-                        alt="Experienced skills"
-                    />
-
-                    <p>
-                        Blender · C++ · C# · Git · GitHub · LaTeX ·
-                        Markdown · Unity · Ubuntu · Visual Studio ·
-                        VS Code · Windows
-                    </p>
-
-                </div>
-
-
-                <div class="skills-group">
-
-                    <h3>FAMILIAR</h3>
-
-                    <img
-                        src="https://skillicons.dev/icons?i=arduino,astro,c,css,django,docker,eclipse,gitlab,html,java,js,py,r,ts,unreal"
-                        alt="Familiar skills"
-                    />
-
-                    <p>
-                        Arduino · Astro · C · CSS · Django · Docker ·
-                        Eclipse · GitLab · HTML · Java · JavaScript ·
-                        Python · R · TypeScript · Unreal Engine
-                    </p>
-
-                </div>
-
-            </section>
-
-        </div>
-
-
-        <!-- Timeline -->
-        <aside class="timeline-section">
-
-            <div class="section-label">
-                <span>05</span>
-                <span>TIMELINE</span>
+                <section class="about-section" aria-labelledby="skills-title">
+                    <p class="hero-caption">SKILLS</p>
+                    <h2 id="skills-title" class="section-heading">使ってきた技術</h2>
+                    <dl class="about-skills">
+                        {skills.map(({ label, icons, tools }) => (
+                            <div>
+                                <dt>{label}</dt>
+                                <dd>
+                                    <img src={`https://skillicons.dev/icons?i=${icons}`} alt="" loading="lazy" />
+                                    {tools}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+                </section>
             </div>
 
-            <div class="timeline">
-                {timeline.map(({ year, month, title, description }) => (
-                    <div class="timeline-item">
-                        <time datetime={month === null ? undefined : `${year}-${String(month).padStart(2, "0")}`}>
-                            {month === null ? year : `${year}年${month}月`}
-                        </time>
-                        <div>
-                            <h3>{title}</h3>
-                            <p>{description}</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
-
-        </aside>
-
-    </section>
-
+            <section class="about-section about-timeline" aria-labelledby="timeline-title">
+                <p class="hero-caption">TIMELINE</p>
+                <h2 id="timeline-title" class="section-heading">これまでの活動</h2>
+                <ol class="timeline-list">
+                    {timeline.map(({ year, month, title, description }) => (
+                        <li class="timeline-item">
+                            <time datetime={month === null ? String(year) : `${year}-${String(month).padStart(2, "0")}`}>
+                                {month === null ? `${year}年` : `${year}年${month}月`}
+                            </time>
+                            <div>
+                                <h3>{title}</h3>
+                                <p>{description}</p>
+                            </div>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+        </div>
+    </div>
 </Layout>
-
-<script>
-    import { initScrollReveal } from "../../scripts/scroll-reveal";
-
-    initScrollReveal(
-        ".about-layout .section-label, .about-layout .section-title, " +
-        ".profile-icon, .profile-text > *, .section-text > *, " +
-        ".skills-group > *, .timeline-item",
-    );
-</script>

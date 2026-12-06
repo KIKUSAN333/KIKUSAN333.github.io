@@ -1,9 +1,14 @@
 :root {
     /* Colors */
     --color-bg: #fafafa;
-    --color-text-main: #202020;
+    --color-text-main: #383630;
     --color-text-sub: #595959;
     --color-border: #d8d8d8;
+
+    --print-ink: var(--color-text-main);
+    --print-line: #38363040;
+    --print-frame-line: #38363080;
+    --print-frame-inner-line: #38363030;
 
     /* Typography */
     --font-heading-weight: 700;
@@ -54,7 +59,7 @@ a:focus-visible {
 }
 
 ::selection {
-    background: #202020;
+    background: var(--color-text-main);
     color: #fff;
 }
 
