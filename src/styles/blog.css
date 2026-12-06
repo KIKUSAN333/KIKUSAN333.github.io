@@ -16,7 +16,8 @@
 
 .blog-card img {
     display: block;
-    width: 100%;
+    width: calc(100% - 2 * var(--image-frame-inset));
+    margin: var(--image-frame-inset) var(--image-frame-inset) 0;
     height: auto;
     aspect-ratio: 640 / 336;
     object-fit: cover;

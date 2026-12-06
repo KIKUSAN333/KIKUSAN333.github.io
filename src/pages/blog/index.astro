@@ -24,7 +24,7 @@ const articles = await getNoteArticles().catch((error: unknown) => {
                 {articles.map((article) => (
                     <li>
                         <a class="blog-card" href={`${noteUrl}/${article.path}`}>
-                            {article.image && <img src={article.image} alt="" width="640" height="336" loading="lazy" />}
+                            {article.image && <img class="image-frame" src={article.image} alt="" width="640" height="336" loading="lazy" />}
                             <div class="blog-card-copy">
                                 <time datetime={article.date}>{article.date.replaceAll("-", ".")}</time>
                                 <h2 class="section-heading">{article.title}</h2>

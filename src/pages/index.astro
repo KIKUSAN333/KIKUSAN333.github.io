@@ -23,7 +23,7 @@ const works = await getCollection("works");
                 <span>HCI RESEARCHER</span>
             </div>
 
-            <h1 class="hero-image home-hero-card enter-image">
+            <h1 class="hero-image home-hero-card image-frame enter-image">
                 <img class="image-cover" src="/images/icons/IconCard.png" alt="KIKU" width="1254" height="758" fetchpriority="high" />
             </h1>
 
@@ -64,7 +64,7 @@ const works = await getCollection("works");
         <div class="featured-works" id="featured-works">
             {works.map((work, index) => (
                 <a href={`/works/${work.id}/`} class="featured-work" hidden={index >= 3}>
-                    <div class="work-image">
+                    <div class="work-image image-frame">
                         <img class="image-cover" src={work.data.image} alt="" loading="lazy" />
                     </div>
                     <div class="work-info">

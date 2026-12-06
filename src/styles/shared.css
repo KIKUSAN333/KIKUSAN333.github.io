@@ -103,6 +103,12 @@
 }
 
 
+.image-frame {
+    --image-frame-inset: 6px;
+    outline: 1px solid var(--print-frame-line);
+    outline-offset: calc(var(--image-frame-inset) - 1px);
+}
+
 .print-paper {
     background-color: #f4f1e9;
     background-image:

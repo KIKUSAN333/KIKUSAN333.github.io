@@ -1,8 +1,6 @@
 .hero-image.home-hero-card {
     width: min(calc(100% - 12px), clamp(360px, 85svh, 760px));
     aspect-ratio: 1254 / 758;
-    outline: 1px solid var(--print-frame-line);
-    outline-offset: 5px;
 }
 
 .contact.print-paper {
@@ -95,6 +93,7 @@
 
 .work-image {
     position: relative;
+    margin: var(--image-frame-inset) var(--image-frame-inset) 0;
     aspect-ratio: 16 / 9;
     overflow: hidden;
     background: #dedbd3;

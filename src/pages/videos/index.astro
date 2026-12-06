@@ -25,7 +25,7 @@ const dateFormat = new Intl.DateTimeFormat("ja-JP", { dateStyle: "medium", timeZ
                 {videos.map(({ id, title, date }) => (
                     <li>
                         <a class="video-card" href={`https://www.youtube.com/watch?v=${id}`}>
-                            <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
+                            <img class="image-frame" src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
                             <time datetime={date}>{dateFormat.format(new Date(date))}</time>
                             <h2 class="section-heading">{title} <span aria-hidden="true">↗</span></h2>
                         </a>

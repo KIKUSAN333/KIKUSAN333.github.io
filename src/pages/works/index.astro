@@ -24,6 +24,7 @@ const sortedWorks = works.sort(
                 sortedWorks.map((work) => (
                     <a href={`/works/${work.id}/`} class="work-card">
                         <img
+                            class="image-frame"
                             src={work.data.image}
                             alt=""
                             loading="lazy"
