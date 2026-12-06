@@ -1,0 +1,63 @@
+.lightning-mark {
+    --mark-size: clamp(36px, 5vw, 56px);
+    --mark-period: 10s;
+    position: fixed;
+    right: max(clamp(10px, 2vw, 24px), env(safe-area-inset-right));
+    bottom: max(clamp(10px, 2vw, 24px), env(safe-area-inset-bottom));
+    z-index: 900;
+    width: var(--mark-size);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    color: var(--print-ink);
+    pointer-events: none;
+}
+
+.lightning-ring,
+.lightning-arcs {
+    position: absolute;
+    inset: 0;
+}
+
+.lightning-arcs {
+    border-radius: 50%;
+    background: conic-gradient(
+        transparent 0deg 10deg,
+        currentColor 10deg 170deg,
+        transparent 170deg 190deg,
+        currentColor 190deg 350deg,
+        transparent 350deg
+    );
+    mask-image: radial-gradient(circle closest-side, transparent 89%, #000 91%);
+}
+
+.lightning-ring::before,
+.lightning-ring::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 5%;
+    aspect-ratio: 1;
+    background: currentColor;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.lightning-ring::before { top: 2%; }
+.lightning-ring::after { bottom: 2%; }
+
+.lightning-bolt {
+    width: 27%;
+    height: 54%;
+    background: currentColor;
+    clip-path: polygon(76% 0, 56% 40%, 100% 47%, 29% 100%, 45% 59%, 0 51%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .lightning-ring {
+        animation: lightning-mark-spin var(--mark-period) linear infinite;
+    }
+}
+
+@keyframes lightning-mark-spin {
+    to { transform: rotate(1turn); }
+}

@@ -1,0 +1,68 @@
+@property --home-intro-radius {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+#home-intro:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    overflow: hidden;
+    --home-intro-radius: 0px;
+    --star-shoulder: calc(var(--home-intro-radius) * .23);
+    /* The inner polygon opens a star-shaped window onto the real page. */
+    clip-path: polygon(evenodd,
+        0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+        50% calc(50% - var(--home-intro-radius)),
+        calc(50% + var(--star-shoulder)) calc(50% - var(--star-shoulder)),
+        calc(50% + var(--home-intro-radius)) 50%,
+        calc(50% + var(--star-shoulder)) calc(50% + var(--star-shoulder)),
+        50% calc(50% + var(--home-intro-radius)),
+        calc(50% - var(--star-shoulder)) calc(50% + var(--star-shoulder)),
+        calc(50% - var(--home-intro-radius)) 50%,
+        calc(50% - var(--star-shoulder)) calc(50% - var(--star-shoulder)),
+        50% calc(50% - var(--home-intro-radius)), 0 0
+    );
+    animation: intro-open 1400ms steps(1, end) both;
+}
+
+.intro-art {
+    position: absolute;
+    inset: clamp(18px, 4vw, 48px);
+    border: 1px solid var(--print-frame-line);
+    background:
+        radial-gradient(circle closest-side, #77746d 99%, transparent) 0 0 / 50% 50% no-repeat,
+        radial-gradient(circle at 100% 100%, #938c81 49%, transparent 50%) 100% 100% / 50% 50% no-repeat,
+        conic-gradient(from 45deg, #bbb3a6 25%, #ded7ca 0 50%, #a39d91 0 75%, #e8e1d4 0) 50% / 50% 50%;
+}
+
+.intro-star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(64px, 18vmin, 152px);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: var(--print-ink);
+    clip-path: polygon(50% 0, 61.5% 38.5%, 100% 50%, 61.5% 61.5%, 50% 100%, 38.5% 61.5%, 0 50%, 38.5% 38.5%);
+    animation: intro-star 1400ms steps(1, end) both;
+}
+
+@keyframes intro-open {
+    0% { --home-intro-radius: 0px; }
+    30% { --home-intro-radius: clamp(32px, 9vmin, 76px); animation-timing-function: steps(4, end); }
+    56% { --home-intro-radius: 22vmax; animation-timing-function: steps(7, end); }
+    98%, 100% { --home-intro-radius: 260vmax; }
+}
+
+@keyframes intro-star {
+    0% { transform: scale(.6); }
+    12% { transform: scale(.8); }
+    22% { transform: scale(1); }
+    30%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #home-intro:not([hidden]) { display: none; }
+}
