@@ -1,6 +1,17 @@
+.home-hero .hero-frame {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(16px, 3vh, 36px);
+}
+
 .hero-image.home-hero-card {
+    align-self: center;
     width: min(calc(100% - 12px), clamp(360px, 85svh, 760px));
-    aspect-ratio: 1254 / 758;
+    min-width: 0;
+    aspect-ratio: auto;
+}
+
+.home-hero-card img {
+    height: auto;
 }
 
 .contact.print-paper {
@@ -197,6 +208,16 @@
 
 }
 @media (max-width: 600px) {
+    .home-hero .hero-frame {
+        min-height: max(0px, calc(100svh - 70px - 2 * var(--hero-inset)));
+        padding-inline: clamp(14px, 5vw, 24px);
+    }
+
+    .home-hero .hero-caption-row > * {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
     .featured-works {
         grid-template-columns: 1fr;
         gap: 40px;
