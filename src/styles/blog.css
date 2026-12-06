@@ -1,19 +1,9 @@
-.blog-header {
-    padding: var(--padding-header-top) var(--padding-container-x) var(--padding-header-bottom);
-    border-bottom: 1px solid var(--color-border);
-}
-
-.blog-header h1 {
-    margin: 0 0 24px;
-    font-size: var(--font-page-heading-size);
-}
-
 .blog-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px;
     margin: 0;
-    padding: var(--padding-section-edge) var(--padding-container-x) 96px;
+    padding: clamp(28px, 5vw, 56px) var(--padding-container-x) clamp(64px, 8vw, 104px);
     list-style: none;
 }
 
@@ -21,7 +11,7 @@
     display: flex;
     height: 100%;
     flex-direction: column;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--print-line);
 }
 
 .blog-card img {
@@ -30,7 +20,7 @@
     height: auto;
     aspect-ratio: 640 / 336;
     object-fit: cover;
-    background: var(--color-border);
+    background: #dedbd3;
 }
 
 .blog-card-copy {

@@ -1,20 +1,9 @@
-.videos-header {
-    padding: var(--padding-header-top) var(--padding-container-x) var(--padding-header-bottom);
-    border-bottom: 1px solid var(--color-border);
-}
-
-.videos-header h1 {
-    display: block;
-    margin: 0 0 24px;
-    font-size: var(--font-page-heading-size);
-}
-
 .videos-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px 24px;
     margin: 0;
-    padding: var(--padding-section-edge) var(--padding-container-x) 96px;
+    padding: clamp(28px, 5vw, 56px) var(--padding-container-x) clamp(64px, 8vw, 104px);
     list-style: none;
 }
 
@@ -22,7 +11,7 @@
     display: block;
     height: 100%;
     padding-bottom: 16px;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--print-line);
 }
 
 .video-card img {
@@ -31,7 +20,7 @@
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    background: var(--color-border);
+    background: #dedbd3;
 }
 
 .video-card time {
@@ -51,10 +40,6 @@
 .video-card:is(:hover, :focus-visible) h2 {
     text-decoration: underline;
     text-underline-offset: 4px;
-}
-
-.videos-message {
-    padding: var(--padding-section-edge) var(--padding-container-x) 96px;
 }
 
 @media (max-width: 800px) {

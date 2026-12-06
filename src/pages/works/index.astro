@@ -9,34 +9,35 @@ const sortedWorks = works.sort(
 );
 ---
 <Layout title="Works">
+    <div class="works-page print-paper">
+        <header class="collection-header">
+            <div class="hero-caption hero-caption-row enter-label">
+                <a href="/" class="quiet-link">← ホーム</a>
+                <span>{works.length} PROJECTS</span>
+            </div>
+            <h1 class="display-heading enter-title">Works.</h1>
+        </header>
 
-    <header class="works-page-header">
-        <div class="hero-caption hero-caption-row enter-label">
-            <span>PORTFOLIO / WORKS</span>
-            <span>{works.length} PROJECTS</span>
-        </div>
-        <h1 class="display-heading enter-title">Works.</h1>
-        <p class="body-copy-text enter-label enter-late">ゲーム制作やインタラクションを通して、探求してきた体験。</p>
-    </header>
+        <section class="works-grid" aria-label="作品一覧">
 
-    <div class="works-grid" aria-label="作品一覧">
+            {
+                sortedWorks.map((work) => (
+                    <a href={`/works/${work.id}/`} class="work-card">
+                        <img
+                            src={work.data.image}
+                            alt=""
+                            loading="lazy"
+                        />
+                        <div class="work-card-heading">
+                            <h2>{work.data.title}</h2>
+                            <span aria-hidden="true">↗</span>
+                        </div>
+                        <p class="work-card-technologies">{work.data.date} / {work.data.technologies.join(" · ")}</p>
+                    </a>
+                ))
+            }
 
-        {
-            sortedWorks.map((work) => (
-                <a href={`/works/${work.id}/`} class="work-card">
-                    <img
-                        src={work.data.image}
-                        alt={work.data.title}
-                        loading="lazy"
-                    />
-                    <div class="work-card-heading">
-                        <h2>{work.data.title}</h2>
-                    </div>
-                    <p class="work-card-technologies">{work.data.technologies.join(" / ")}</p>
-                </a>
-            ))
-        }
-
+        </section>
     </div>
 
 </Layout>
