@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import HomeIntro from "../components/HomeIntro.astro";
 import "../styles/home.css";
 
 import { getCollection } from "astro:content";
@@ -8,6 +9,8 @@ const works = await getCollection("works");
 ---
 
 <Layout title="KIKU — Portfolio">
+
+    <HomeIntro />
 
     <!-- Hero -->
 
