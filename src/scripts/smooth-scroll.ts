@@ -13,7 +13,7 @@ function stop() {
 }
 
 function animate(time: number) {
-    // Give native scrolling priority if the position changed between frames.
+    // フレーム間でスクロール位置が変わった場合はブラウザの操作を優先する。
     if (Math.abs(window.scrollY - lastPosition) > 1) {
         stop();
         return;
@@ -74,3 +74,4 @@ window.addEventListener("keydown", stop);
 window.addEventListener("pointerdown", stop);
 window.addEventListener("resize", stop);
 window.addEventListener("pagehide", stop);
+document.addEventListener("astro:before-swap", stop);

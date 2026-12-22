@@ -57,6 +57,50 @@
     text-underline-offset: .35em;
 }
 
+.navbar-menu {
+    margin-left: auto;
+}
+
+.bgm {
+    width: 68px;
+    min-height: 40px;
+    margin-left: 10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--print-ink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    cursor: pointer;
+}
+
+.bgm:hover, .bgm[aria-pressed="true"] {
+    text-decoration: underline;
+    text-underline-offset: .35em;
+}
+
+@media (max-width: 420px) {
+    .navbar .bgm {
+        width: 36px;
+        margin: 0;
+        font-size: 11px;
+    }
+
+    .bgm span {
+        display: block;
+    }
+
+    .navbar .navbar-menu {
+        gap: 7px;
+    }
+
+    .navbar .navbar-menu a {
+        font-size: 12px;
+    }
+}
+
 main {
     width: 100%;
     margin: 0;

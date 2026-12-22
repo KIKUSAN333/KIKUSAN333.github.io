@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from "astro:content";
+import "../styles/work-gallery.css";
+
+type Props = Pick<CollectionEntry<"works">["data"], "image" | "title" | "gallery">;
+
+const { image, title, gallery = [] } = Astro.props;
+const slides = [{ src: image, alt: title }, ...gallery];
+---
+
+<work-gallery role="region" aria-label={title + "の画像"}>
+    <button type="button" class="gallery-main" aria-haspopup="dialog" aria-label="画像を拡大">
+        <img src={image} alt={title} />
+    </button>
+
+    {slides.length > 1 && (
+        <div class="gallery-controls">
+            <button type="button" aria-label="前の画像" data-step="-1">◀</button>
+            <div class="gallery-strip">
+                {slides.map(({src, alt}, index) => (
+                    <button type="button" aria-pressed={index === 0 ? "true" : "false"}>
+                        <img src={src} alt={alt} loading="lazy" />
+                    </button>
+                ))}
+            </div>
+            <button type="button" aria-label="次の画像" data-step="1">▶</button>
+        </div>
+    )}
+
+    <dialog aria-label="画像の拡大表示">
+        <button type="button" aria-label="閉じる">×</button>
+        <img alt="" />
+    </dialog>
+</work-gallery>
+
+<script>
+    import "../scripts/work-gallery";
+</script>

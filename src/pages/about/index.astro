@@ -1,4 +1,5 @@
 ---
+import { navigation, site } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
 import timeline from "../../data/timeline.json";
 import "../../styles/about.css";
@@ -32,8 +33,10 @@ const skills = [
 
                 <div class="about-profile">
                     <div class="about-intro">
-                        <h1 id="about-title" class="about-name display-heading">KIKU</h1>
-                        <p class="about-bio">山梨大学でコンピュータ理工学を学びながら、ゲームを作り、人とコンピュータの関わり方を研究しています。</p>
+                        <h1 id="about-title" class="about-name display-heading">{site.name}</h1>
+                    <p class="about-bio">山梨大学工学部コンピュータ理工学科に所属しています。</p>
+                    <p class="about-bio">自分自身が遊びたいと思えるゲームを作ることをモットーに、個人やサークルのメンバーとゲーム制作に取り組んでいます。プログラミングを中心に、企画や3Dモデリングなどにも挑戦しています。</p>
+                    <p class="about-bio">大学では、HCI（Human-Computer Interaction）の分野で、人とコンピュータの関わり方について研究しています。</p>
                     </div>
 
                     <div class="hero-image enter-image">
@@ -53,16 +56,18 @@ const skills = [
                     <p class="hero-caption">GAME DEVELOPMENT</p>
                     <h2 id="game-title" class="section-heading">ゲーム制作</h2>
                     <div class="body-copy">
-                        <p>遊びのアイデアを形にしています。</p>
+                    <p>UnityとC#を中心に、2D・3Dを問わずさまざまなジャンルのゲームを制作しています。</p>
+                    <p>ゲーム制作では、思いついたアイデアを実際に形にし、プレイしながら試行錯誤を重ねることを大切にしています。</p>
+                    <p>山梨大学の一次創作サークル「G^2（ジーツー）」では副部長を務め、チームで制作した『GritGrid』を東京ゲームダンジョン14に出展しました。</p>
                     </div>
-                    <a href="/works/" class="text-link">制作した作品を見る <span aria-hidden="true">↗</span></a>
+                    <a href={navigation.works.href} class="text-link">制作した作品を見る <span aria-hidden="true">↗</span></a>
                 </section>
 
                 <section class="about-section" aria-labelledby="research-title">
                     <p class="hero-caption">RESEARCH</p>
                     <h2 id="research-title" class="section-heading">HCIの研究</h2>
                     <div class="body-copy">
-                        <p>山梨大学で、ジェスチャ入力に関する研究をしています。</p>
+                    <p>山梨大学の郷研究室に所属し、フリックジェスチャ入力に関する研究に取り組んでいます。</p>
                     </div>
                 </section>
 

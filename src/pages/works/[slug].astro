@@ -1,113 +1,71 @@
 ---
+import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import WorkGallery from "../../components/WorkGallery.astro";
+import { navigation } from "../../data/site";
 import "../../styles/work-detail.css";
 
-import { getCollection, render } from "astro:content";
-
+// Markdownファイルごとに作品詳細ページを生成する。
 export async function getStaticPaths() {
-
     const works = await getCollection("works");
 
     return works.map((work) => ({
-        params: {
-            slug: work.id
-        },
-
-        props: {
-            work
-        }
+        params: { slug: work.id },
+        props: { work },
     }));
 }
 
-const { work } = Astro.props;
+// 制作年月を日本語表記に変換する。
+function formatWorkDate(date: string): string {
+    if (!date) return "";
 
+    const [year, month] = date.split("-");
+    return month ? `${year}年${Number(month)}月` : `${year}年`;
+}
+
+const { work } = Astro.props;
 const { Content } = await render(work);
+const { title, description, date, image, gallery, technologies } = work.data;
+const formattedDate = formatWorkDate(date);
 ---
 
-<Layout title={work.data.title}>
-
+<Layout title={title}>
     <article class="work-detail print-paper">
-
-
-        <!-- Header -->
-
+        <!-- 作品情報 -->
         <header class="work-header">
-
             <div class="work-header-top">
-
-                <span>WORK / {work.data.date.replace(/^(\d{4})-(\d{2})$/, (_, year, month) => `${year}年${Number(month)}月`).replace(/^(\d{4})$/, "$1年")}</span>
-
-                <a href="/works/" class="quiet-link">
+                <span>WORK / {formattedDate}</span>
+                <a href={navigation.works.href} class="quiet-link">
                     ALL WORKS ↗
                 </a>
-
             </div>
 
-
-            <h1 class="display-heading">
-                {work.data.title}
-            </h1>
-
+            <h1 class="display-heading">{title}</h1>
 
             <div class="work-header-bottom">
-
-                <p class="work-description body-copy-text">
-                    {work.data.description}
-                </p>
-
+                <p class="work-description body-copy-text">{description}</p>
 
                 <div class="work-meta">
-
                     <span>TECHNOLOGIES</span>
-
                     <ul>
-                        {
-                            work.data.technologies.map((technology) => (
-                                <li>{technology}</li>
-                            ))
-                        }
+                        {technologies.map((technology) => (
+                            <li>{technology}</li>
+                        ))}
                     </ul>
-
                 </div>
-
             </div>
-
         </header>
 
+        <WorkGallery image={image} title={title} gallery={gallery} />
 
-        <!-- Main Image -->
-
-        <div class="work-image">
-
-            <img src={work.data.image} alt={work.data.title}/>
-
-        </div>
-
-        <div>
-            
-        </div>
-
-
-        <!-- Content -->
-
+        <!-- Markdown本文 -->
         <div class="work-content body-copy prose-links">
-            
-            <h2>{work.data.title}</h2>
-
+            <h2>{title}</h2>
             <Content />
-
         </div>
-
-
-        <!-- Bottom Navigation -->
 
         <div class="work-footer">
-
-            <a href="/works/" class="back-link quiet-link">← BACK TO WORKS</a>
-
+            <a href={navigation.works.href} class="back-link quiet-link">← BACK TO WORKS</a>
         </div>
-
-
     </article>
-
 </Layout>

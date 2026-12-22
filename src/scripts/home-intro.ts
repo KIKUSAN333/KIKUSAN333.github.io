@@ -1,8 +1,9 @@
-const intro = document.getElementById("home-intro");
+import { playBgm } from "./bgm";
+
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function play(element: HTMLElement) {
-    if (motion.matches || window.location.hash) return;
+function playIntro(element: HTMLElement) {
+    if (motion.matches) return;
 
     const listeners = new AbortController();
     const options = { signal: listeners.signal };
@@ -21,13 +22,47 @@ function play(element: HTMLElement) {
         if (event.key === "Escape" || event.key === "Tab") finish();
     }, options);
     window.addEventListener("pagehide", finish, options);
+    document.addEventListener("astro:before-swap", finish, options);
     motion.addEventListener("change", finish, options);
     element.hidden = false;
 }
 
-if (intro) {
-    play(intro);
-    window.addEventListener("pageshow", (event) => {
-        if (event.persisted) play(intro);
-    });
+function isFirstVisit() {
+    try {
+        if (sessionStorage.getItem("site-visited")) return false;
+        sessionStorage.setItem("site-visited", "1");
+        return true;
+    } catch {
+        // 保存できない場合は音声をオフのままにする。
+        return false;
+    }
 }
+
+function showSoundChoice(choice: HTMLDialogElement, intro: HTMLElement) {
+    // ユーザー操作中に再生を開始し、ダイアログを閉じてから演出を始める。
+    choice.querySelector("form")!.addEventListener("submit", (event) => {
+        if (event.submitter?.getAttribute("value") === "on") playBgm();
+    }, { once: true });
+    choice.addEventListener("close", () => playIntro(intro), { once: true });
+    choice.showModal();
+}
+
+function initHomeIntro() {
+    // 作品詳細などから直接訪問した場合も、最初の訪問として記録する。
+    const firstVisit = isFirstVisit();
+    const intro = document.getElementById("home-intro");
+    if (!intro || location.hash) return;
+
+    const choice = document.querySelector<HTMLDialogElement>("#sound-choice");
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming;
+    if (firstVisit && choice && navigation?.type === "navigate") {
+        showSoundChoice(choice, intro);
+    } else if (!choice?.open) {
+        playIntro(intro);
+    }
+}
+
+document.addEventListener("astro:page-load", initHomeIntro);
+window.addEventListener("pageshow", (event) => {
+    if (event.persisted) initHomeIntro();
+});

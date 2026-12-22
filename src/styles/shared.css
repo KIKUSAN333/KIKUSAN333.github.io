@@ -5,10 +5,6 @@
     letter-spacing: var(--font-heading-letter-spacing);
 }
 
-.text-muted {
-    color: var(--color-text-sub);
-}
-
 /* ページ上部・下部の補助ラベル */
 .hero-caption {
     font-size: 12px;
@@ -19,24 +15,6 @@
 .hero-caption-row {
     display: flex;
     justify-content: space-between;
-}
-
-/* セクション番号と名前。並び方などの違いは修飾クラスで指定します。 */
-.section-label {
-    display: flex;
-    flex-direction: var(--section-label-direction, row);
-    gap: var(--section-label-gap, 20px);
-    margin-bottom: var(--section-label-margin, 45px);
-    font-size: var(--section-label-size, 12px);
-    letter-spacing: var(--letter-spacing-label);
-    color: var(--color-text-sub);
-}
-
-.section-label--stacked {
-    --section-label-direction: column;
-    --section-label-gap: 4px;
-    --section-label-margin: 0;
-    --section-label-size: 12px;
 }
 
 /* 紹介文の共通書式 */
@@ -199,7 +177,7 @@
 
 .about-profile {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: center;
     gap: clamp(24px, 5vw, 80px);
     width: min(100%, 1060px);
@@ -213,16 +191,22 @@
 }
 
 .about-bio {
-    max-width: 24em;
+    max-width: 35em;
     margin: 22px 0 0;
     line-height: 1.9;
+    line-break: strict;
+    text-wrap: pretty;
+}
+
+.about-bio + .about-bio {
+    margin-top: 1em;
 }
 
 .about-profile .hero-image {
     justify-self: end;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 740px) {
     .about-profile {
         grid-template-columns: 1fr;
     }

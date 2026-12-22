@@ -1,3 +1,61 @@
+#sound-choice {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: clamp(12px, 4vw, 48px);
+    border: none;
+    color: var(--print-ink);
+}
+
+html:has(#sound-choice[open]) {
+    overflow: hidden;
+}
+
+#sound-choice form {
+    min-height: 100%;
+    border: 1px solid var(--print-frame-line);
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: clamp(20px, 5vh, 42px);
+}
+
+#sound-choice .lightning-mark {
+    position: relative;
+    inset: auto;
+    width: clamp(70px, 14vmin, 120px);
+}
+
+#sound-choice p {
+    margin: 0;
+    font-size: clamp(13px, 2vw, 16px);
+    letter-spacing: .08em;
+}
+
+.sound-choice-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+#sound-choice button {
+    width: clamp(112px, 32vw, 150px);
+    padding: 16px 0;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    cursor: pointer;
+}
+
+#sound-choice button:is(:hover, :focus-visible) {
+    background: var(--print-ink);
+    color: var(--color-bg);
+}
+
 @property --home-intro-radius {
     syntax: "<length>";
     inherits: false;
@@ -11,7 +69,7 @@
     overflow: hidden;
     --home-intro-radius: 0px;
     --star-shoulder: calc(var(--home-intro-radius) * .23);
-    /* The inner polygon opens a star-shaped window onto the real page. */
+    /* 内側の多角形を広げて、星形にページを表示する。 */
     clip-path: polygon(evenodd,
         0 0, 100% 0, 100% 100%, 0 100%, 0 0,
         50% calc(50% - var(--home-intro-radius)),

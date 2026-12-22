@@ -1,0 +1,105 @@
+work-gallery {
+    display: block;
+    width: min(1200px, calc(100% - 48px));
+    margin: 56px auto 80px;
+}
+
+work-gallery button {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+work-gallery img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+work-gallery .gallery-main {
+    width: 100%;
+    cursor: zoom-in;
+}
+
+.gallery-main img {
+    height: auto;
+    max-height: 700px;
+}
+
+work-gallery:has(.gallery-controls) .gallery-main img {
+    aspect-ratio: 16 / 9;
+    background: rgb(0 0 0 / 4%);
+}
+
+.gallery-controls,
+.gallery-strip {
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 1vw, 14px);
+}
+
+.gallery-controls {
+    margin-top: 16px;
+    justify-content: center;
+}
+
+.gallery-controls > button {
+    flex: 0 0 44px;
+    height: 44px;
+    font-size: 24px;
+    border: 1px solid var(--print-line);
+}
+
+.gallery-strip {
+    overflow-x: auto;
+    padding: 4px;
+}
+
+.gallery-strip button {
+    flex: 0 0 clamp(72px, 12vw, 144px);
+    aspect-ratio: 16 / 9;
+    border: 2px solid transparent;
+    padding: 2px;
+}
+
+.gallery-strip img {
+    object-fit: cover;
+}
+
+.gallery-strip [aria-pressed="true"],
+.gallery-controls button:hover {
+    border-color: #164bff;
+    color: #164bff;
+}
+
+work-gallery dialog {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: white;
+    cursor: zoom-out;
+}
+
+work-gallery dialog::backdrop {
+    background: rgb(0 0 0 / 90%);
+}
+
+work-gallery dialog img {
+    width: 94vw;
+    height: 90dvh;
+}
+
+work-gallery dialog button {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    font-size: 30px;
+    background: rgb(0 0 0 / 65%);
+}

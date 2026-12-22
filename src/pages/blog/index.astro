@@ -1,6 +1,7 @@
 ---
+import { site } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
-import { getNoteArticles, noteUrl } from "../../lib/note";
+import { getNoteArticles } from "../../lib/note";
 import "../../styles/blog.css";
 
 const articles = await getNoteArticles().catch((error: unknown) => {
@@ -14,7 +15,7 @@ const articles = await getNoteArticles().catch((error: unknown) => {
         <header class="collection-header">
             <div class="hero-caption hero-caption-row enter-label">
                 <a href="/" class="quiet-link">← ホーム</a>
-                <a href={noteUrl} class="quiet-link">note <span aria-hidden="true">↗</span></a>
+                <a href={site.social.note} class="quiet-link">note <span aria-hidden="true">↗</span></a>
             </div>
             <h1 class="display-heading enter-title">Blog.</h1>
         </header>
@@ -23,7 +24,7 @@ const articles = await getNoteArticles().catch((error: unknown) => {
             <ul class="blog-list" aria-label="noteの記事一覧">
                 {articles.map((article) => (
                     <li>
-                        <a class="blog-card" href={`${noteUrl}/${article.path}`}>
+                        <a class="blog-card" data-reveal href={`${site.social.note}/${article.path}`}>
                             {article.image && <img class="image-frame" src={article.image} alt="" width="640" height="336" loading="lazy" />}
                             <div class="blog-card-copy">
                                 <time datetime={article.date}>{article.date.replaceAll("-", ".")}</time>
@@ -40,9 +41,3 @@ const articles = await getNoteArticles().catch((error: unknown) => {
         )}
     </div>
 </Layout>
-
-<script>
-    import { initScrollReveal } from "../../scripts/scroll-reveal";
-
-    initScrollReveal(".blog-list .blog-card");
-</script>

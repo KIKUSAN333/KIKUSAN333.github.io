@@ -1,20 +1,24 @@
 ---
+import { navigation, site } from "../data/site";
 import "../styles/components.css";
 
-const links = [["About", "/about/"], ["Works", "/works/"], ["Blog", "/blog/"], ["Videos", "/videos/"]];
 const path = Astro.url.pathname;
 ---
 
 <header class="navbar print-paper">
     <div class="navbar-logo">
-        <a href="/">KIKU</a>
+        <a href="/">{site.name}</a>
     </div>
 
     <nav class="navbar-menu quiet-links" aria-label="メインナビゲーション">
-        {links.map(([label, href]) => (
+        {Object.values(navigation).map(({ label, href }) => (
             <a href={href} aria-current={path === href ? "page" : path.startsWith(href) ? "location" : undefined}>
                 {label}
             </a>
         ))}
     </nav>
+    <button transition:persist="bgm-toggle" class="bgm" type="button" aria-label="BGM" aria-pressed="false" hidden>
+        BGM <span>OFF</span>
+    </button>
+    <audio transition:persist="bgm-audio" id="bgm" src="/audio/ArtWorkBGM.mp3" preload="none" loop></audio>
 </header>

@@ -42,7 +42,9 @@
 }
 
 .about-section .body-copy {
-    max-width: 53ch;
+    max-width: 36em;
+    line-break: strict;
+    text-wrap: pretty;
 }
 
 .about-section .body-copy p:last-child {

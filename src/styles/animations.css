@@ -4,14 +4,6 @@
     --enter-delay: 100ms;
 }
 
-.enter-title:nth-of-type(2) {
-    --enter-delay: 240ms;
-}
-
-.enter-title:nth-of-type(3) {
-    --enter-delay: 380ms;
-}
-
 .enter-late {
     --enter-delay: 500ms;
 }
