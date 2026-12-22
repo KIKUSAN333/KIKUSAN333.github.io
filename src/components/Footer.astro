@@ -1,4 +1,5 @@
 ---
+import { navigation, site } from "../data/site";
 import "../styles/components.css";
 ---
 
@@ -6,31 +7,30 @@ import "../styles/components.css";
     <div class="footer-inner">
 
         <div class="footer-logo">
-            <a href="/">KIKU</a>
+            <a href="/">{site.name}</a>
         </div>
 
         <nav class="footer-menu quiet-links" aria-label="フッターナビゲーション">
-            <a href="/about/">About</a>
-            <a href="/works/">Works</a>
-            <a href="/blog/">Blog</a>
-            <a href="/videos/">Videos</a>
+            {Object.values(navigation).map(({ label, href }) => (
+                <a href={href}>{label}</a>
+            ))}
         </nav>
 
         <div class="footer-social quiet-links">
-            <a href="https://github.com/KIKUSAN333" target="_blank" rel="noopener noreferrer">
+            <a href={site.social.github} target="_blank" rel="noopener noreferrer">
                 GitHub
             </a>
 
-            <a href="https://x.com/kikukikukiku333" target="_blank" rel="noopener noreferrer">
+            <a href={site.social.x.url} target="_blank" rel="noopener noreferrer">
                 X
             </a>
 
-            <a href="mailto:soundofzero333@gmail.com">
-                soundofzero333@gmail.com
+            <a href={`mailto:${site.email}`}>
+                {site.email}
             </a>
         </div>
 
-        <p class="footer-copyright">© 2026 KIKU</p>
+        <p class="footer-copyright">© 2026 {site.name}</p>
 
     </div>
 </footer>

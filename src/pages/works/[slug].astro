@@ -1,4 +1,5 @@
 ---
+import { navigation } from "../../data/site";
 import WorkGallery from "../../components/WorkGallery.astro";
 import Layout from "../../layouts/Layout.astro";
 import "../../styles/work-detail.css";
@@ -39,7 +40,7 @@ const { Content } = await render(work);
 
                 <span>WORK / {work.data.date.replace(/^(\d{4})-(\d{2})$/, (_, year, month) => `${year}年${Number(month)}月`).replace(/^(\d{4})$/, "$1年")}</span>
 
-                <a href="/works/" class="quiet-link">
+                <a href={navigation.works.href} class="quiet-link">
                     ALL WORKS ↗
                 </a>
 
@@ -95,7 +96,7 @@ const { Content } = await render(work);
 
         <div class="work-footer">
 
-            <a href="/works/" class="back-link quiet-link">← BACK TO WORKS</a>
+            <a href={navigation.works.href} class="back-link quiet-link">← BACK TO WORKS</a>
 
         </div>
 

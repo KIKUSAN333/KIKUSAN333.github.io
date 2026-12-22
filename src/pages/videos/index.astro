@@ -1,6 +1,7 @@
 ---
+import { site } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
-import { getYouTubeVideos, youtubeChannelUrl } from "../../lib/youtube";
+import { getYouTubeVideos } from "../../lib/youtube";
 import "../../styles/videos.css";
 
 const videos = await getYouTubeVideos().catch((error: unknown) => {
@@ -15,7 +16,7 @@ const dateFormat = new Intl.DateTimeFormat("ja-JP", { dateStyle: "medium", timeZ
         <header class="collection-header">
             <div class="hero-caption hero-caption-row enter-label">
                 <a href="/" class="quiet-link">← ホーム</a>
-                <a href={youtubeChannelUrl} class="quiet-link">YouTube <span aria-hidden="true">↗</span></a>
+                <a href={site.social.youtube} class="quiet-link">YouTube <span aria-hidden="true">↗</span></a>
             </div>
             <h1 class="display-heading enter-title">Videos.</h1>
         </header>

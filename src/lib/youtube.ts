@@ -1,6 +1,5 @@
+import { site } from "../data/site";
 import { readField } from "./feed-xml";
-
-export const youtubeChannelUrl = "https://www.youtube.com/@KIKUSAN333";
 
 // Videosページのカードに渡す、動画1本分のデータ。
 type YouTubeVideo = {
@@ -18,7 +17,7 @@ async function fetchText(url: string): Promise<string> {
 
 export async function getYouTubeVideos(): Promise<YouTubeVideo[]> {
     // チャンネルページのフィードURLやメタデータを順に調べ、UCで始まるIDを取得する。
-    const page = await fetchText(youtubeChannelUrl);
+    const page = await fetchText(site.social.youtube);
     const channelId = page.match(/\/feeds\/videos\.xml\?channel_id=(UC[\w-]{22})(?=["&])/i)?.[1] ??
         page.match(/"externalId"\s*:\s*"(UC[\w-]{22})"/)?.[1] ??
         page.match(/<meta\b[^>]*\bitemprop=["']channelId["'][^>]*\bcontent=["'](UC[\w-]{22})["']/i)?.[1];

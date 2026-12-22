@@ -1,4 +1,5 @@
 ---
+import { navigation, site } from "../data/site";
 import Layout from "../layouts/Layout.astro";
 import HomeIntro from "../components/HomeIntro.astro";
 import "../styles/home.css";
@@ -8,13 +9,13 @@ import { getCollection } from "astro:content";
 const works = await getCollection("works");
 ---
 
-<Layout title="KIKU — Portfolio">
+<Layout title={`${site.name} — Portfolio`}>
 
     <HomeIntro />
 
     <!-- Hero -->
 
-    <section class="hero home-hero print-paper" aria-label="KIKU Portfolio">
+    <section class="hero home-hero print-paper" aria-label={`${site.name} Portfolio`}>
 
         <div class="hero-frame print-frame">
             <div class="print-corners" aria-hidden="true">
@@ -27,7 +28,7 @@ const works = await getCollection("works");
             </div>
 
             <h1 class="hero-image home-hero-card image-frame enter-image">
-                <img class="image-cover" src="/images/icons/IconCard.png" alt="KIKU" width="1254" height="758" fetchpriority="high" />
+                <img class="image-cover" src="/images/icons/IconCard.png" alt={site.name} width="1254" height="758" fetchpriority="high" />
             </h1>
 
             <div class="hero-caption hero-caption-row enter-label enter-late">
@@ -45,9 +46,9 @@ const works = await getCollection("works");
         <div class="about-profile">
             <div class="about-intro">
                 <p class="home-about-label hero-caption" data-reveal>01 / ABOUT</p>
-                <h2 id="home-about-title" class="about-name display-heading" data-reveal>KIKU</h2>
+                <h2 id="home-about-title" class="about-name display-heading" data-reveal>{site.name}</h2>
                 <p class="about-bio" data-reveal>山梨大学でコンピュータ理工学を学んでいます。UnityとC#を中心に、自分自身が遊びたいと思えるゲームを制作しています。また、大学ではHCI分野の研究に取り組んでいます。</p>
-                <a href="/about/" class="text-link" data-reveal>プロフィールを見る <span aria-hidden="true">↗</span></a>
+                <a href={navigation.about.href} class="text-link" data-reveal>プロフィールを見る <span aria-hidden="true">↗</span></a>
             </div>
             <div class="hero-image" data-reveal>
                 <img class="image-cover" src="/images/icons/icon.png" alt="" width="4961" height="3508" loading="lazy" />
@@ -61,7 +62,7 @@ const works = await getCollection("works");
     <section id="works" class="works print-paper" aria-labelledby="selected-works-title">
         <div class="works-heading">
             <h2 id="selected-works-title" class="display-heading" data-reveal>Selected Works</h2>
-            <a href="/works/" class="text-link" data-reveal>作品一覧 <span aria-hidden="true">↗</span></a>
+            <a href={navigation.works.href} class="text-link" data-reveal>作品一覧 <span aria-hidden="true">↗</span></a>
         </div>
 
         <div class="featured-works" id="featured-works">
@@ -92,14 +93,14 @@ const works = await getCollection("works");
             </div>
 
             <div class="contact-methods">
-                <a href="mailto:soundofzero333@gmail.com" class="contact-link" data-reveal>
+                <a href={`mailto:${site.email}`} class="contact-link" data-reveal>
                     <span class="contact-method-label">EMAIL</span>
-                    <span class="contact-method-value">soundofzero333@gmail.com</span>
+                    <span class="contact-method-value">{site.email}</span>
                     <span class="contact-method-arrow" aria-hidden="true">↗</span>
                 </a>
-                <a href="https://X.com/kikukikukiku333" target="_blank" rel="noopener noreferrer" class="contact-link" data-reveal>
+                <a href={site.social.x.url} target="_blank" rel="noopener noreferrer" class="contact-link" data-reveal>
                     <span class="contact-method-label">X / SOCIAL</span>
-                    <span class="contact-method-value">@kikukikukiku333</span>
+                    <span class="contact-method-value">{site.social.x.label}</span>
                     <span class="contact-method-arrow" aria-hidden="true">↗</span>
                 </a>
             </div>
@@ -110,25 +111,6 @@ const works = await getCollection("works");
 
 </Layout>
 
-
 <script>
-    document.addEventListener("astro:page-load", () => {
-        const featuredWorks = document.querySelector("#featured-works");
-
-        if (!featuredWorks) return;
-
-        const cards = Array.from(featuredWorks.querySelectorAll<HTMLAnchorElement>(".featured-work"));
-
-        // 静的サイトでも、ページを開くたびに重複なしの3作品を選びます。
-        for (let i = cards.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [cards[i], cards[j]] = [cards[j], cards[i]];
-        }
-
-        const selectedCards = cards.slice(0, 3);
-        selectedCards.forEach((card) => {
-            card.hidden = false;
-        });
-        featuredWorks.replaceChildren(...selectedCards);
-    });
+    import "../scripts/featured-works";
 </script>

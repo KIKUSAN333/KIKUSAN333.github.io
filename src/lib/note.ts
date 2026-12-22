@@ -1,6 +1,5 @@
+import { site } from "../data/site";
 import { decodeEntities, readField } from "./feed-xml";
-
-export const noteUrl = "https://note.com/kikusan333";
 
 // RSSから取り出し、Blogページの記事カードに渡すデータ。
 type NoteArticle = {
@@ -13,7 +12,7 @@ type NoteArticle = {
 
 export async function getNoteArticles(): Promise<NoteArticle[]> {
     // noteの公開RSSを取得する。6秒以内に応答を読み取れなければ中断する。
-    const response = await fetch(`${noteUrl}/rss`, { signal: AbortSignal.timeout(6000) });
+    const response = await fetch(`${site.social.note}/rss`, { signal: AbortSignal.timeout(6000) });
     if (!response.ok) throw new Error(`note RSS returned HTTP ${response.status}`);
 
     const xml = await response.text();
@@ -24,7 +23,7 @@ export async function getNoteArticles(): Promise<NoteArticle[]> {
     for (const [, item] of xml.matchAll(/<item(?:\s[^>]*)?>((?:<!\[CDATA\[[\s\S]*?\]\]>|<(?!\/item>|!\[CDATA\[)|[^<])*?)<\/item>/g)) {
         const title = readField(item, "title");
         const link = readField(item, "link");
-        const path = link.startsWith(`${noteUrl}/`) ? link.slice(noteUrl.length + 1).split(/[?#]/)[0] : "";
+        const path = link.startsWith(`${site.social.note}/`) ? link.slice(site.social.note.length + 1).split(/[?#]/)[0] : "";
         const published = new Date(readField(item, "pubDate"));
         
         // タイトル・このアカウントの記事リンク・有効な公開日がそろった記事を使う。
