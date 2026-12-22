@@ -5,7 +5,7 @@ date: "2026-02"
 technologies:
   - "Unity"
   - "C#"
-image: "/images/works/CicadaFinal.gif"
+image: "/images/works/CicadaFinal/CicadaFinal.gif"
 ---
 
 **制作形態：個人制作（大学3年次）**<br>

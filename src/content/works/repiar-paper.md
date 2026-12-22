@@ -5,7 +5,7 @@ date: "2025-11"
 technologies:
   - "Unity"
   - "C#"
-image: "/images/works/RepairPaper.gif"
+image: "/images/works/RepairPaper/RepairPaper.gif"
 ---
 
 **制作形態：2人でのチーム制作（大学3年次）**<br>

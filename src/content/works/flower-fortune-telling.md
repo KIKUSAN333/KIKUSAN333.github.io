@@ -5,7 +5,7 @@ date: "2026-03"
 technologies:
   - "Unity"
   - "C#"
-image: "/images/works/FlowerFortuneTelling.gif"
+image: "/images/works/FlowerFortuneTelling/FlowerFortuneTelling.gif"
 ---
 
 **制作形態：2人でのチーム制作（大学3年次）**<br>

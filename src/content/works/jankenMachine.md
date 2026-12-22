@@ -4,7 +4,7 @@ description: "ボタンを押すと、相手が手を迷うようにくるりと
 date: "2024-07"
 technologies:
   - "Arduino Uno"
-image: "/images/works/jyankenMachine.gif"
+image: "/images/works/jyankenMachine/jyankenMachine.gif"
 ---
 
 **制作形態：個人での授業制作（大学2年次前期）**

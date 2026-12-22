@@ -6,7 +6,7 @@ technologies:
   - "Unity"
   - "C#"
   - "WebGL"
-image: "/images/works/Tredecim.gif"
+image: "/images/works/Tredecim/Tredecim.gif"
 ---
 
 **制作形態：個人制作（大学4年次）**<br>

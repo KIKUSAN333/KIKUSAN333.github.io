@@ -5,7 +5,7 @@ date: "2026-09"
 technologies:
   - "Unity"
   - "C#"
-image: "/images/works/NeuPet.gif"
+image: "/images/works/NeuPet/NeuPet.gif"
 ---
 
 **制作形態：3人でのチーム制作（大学4年次）**<br>

@@ -7,7 +7,12 @@ technologies:
   - "C#"
   - "Blender"
   - "Affinity"
-image: "/images/works/GritGrid.gif"
+image: "/images/works/GritGrid/GritGrid.gif"
+gallery:
+  - src: "/images/works/GritGrid/GritGridPoster00.jpg"
+    alt: "GritGridのポスター（1枚目）"
+  - src: "/images/works/GritGrid/GritGridPoster01.jpg"
+    alt: "GritGridのポスター（2枚目）"
 ---
 
 **制作形態：サークル制作（大学4年次）**<br>

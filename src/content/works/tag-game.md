@@ -4,7 +4,7 @@ description: "壁越えとワープで駆け引きを楽しむ、2人対戦のCL
 date: "2025-02"
 technologies:
   - "C"
-image: "/images/works/TagGame.gif"
+image: "/images/works/TagGame/TagGame.gif"
 ---
 
 **制作形態：個人での授業制作（大学2年次後期）**

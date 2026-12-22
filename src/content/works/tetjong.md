@@ -5,7 +5,7 @@ date: "2025-09"
 technologies:
   - "Unity"
   - "C#"
-image: "/images/works/Tetjong.gif"
+image: "/images/works/Tetjong/Tetjong.gif"
 ---
 
 **制作形態：個人制作（大学3年次）**<br>

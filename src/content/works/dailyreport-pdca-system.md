@@ -8,7 +8,7 @@ technologies:
   - "HTML"
   - "CSS"
   - "GitHub Actions"
-image: "/images/works/dailyreport-pdca-system.gif"
+image: "/images/works/dailyreport-pdca-system/dailyreport-pdca-system.gif"
 ---
 
 **制作形態：3人での授業制作（大学3年次後期）**<br>

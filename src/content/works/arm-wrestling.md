@@ -4,7 +4,7 @@ description: "最後まで気を抜けない腕相撲ゲーム"
 date: "2025-07"
 technologies:
   - "Java"
-image: "/images/works/armWresling.gif"
+image: "/images/works/armWresling/armWresling.gif"
 ---
 
 **制作形態：授業制作（大学3年次前期）**

@@ -6,7 +6,7 @@ technologies:
   - "Unity"
   - "C#"
   - "Blender"
-image: "/images/works/TydingUp.gif"
+image: "/images/works/TydingUp/TydingUp.gif"
 ---
 
 **制作形態：7人でのサークル制作（大学3年次）**

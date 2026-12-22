@@ -4,7 +4,7 @@ description: "文字で描かれた剣士の動きを読み、間合いと技の
 date: "2025-06"
 technologies:
   - "Java"
-image: "/images/works/KendoCLI.gif"
+image: "/images/works/KendoCLI/KendoCLI.gif"
 ---
 
 **制作形態：2人での授業制作（大学3年次前期）**

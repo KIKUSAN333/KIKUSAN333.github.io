@@ -5,7 +5,7 @@ date: "2022-06"
 technologies:
   - "Unreal Engine"
   - "Blueprint"
-image: "/images/works/TAIYAKIKUN.gif"
+image: "/images/works/TAIYAKIKUN/TAIYAKIKUN.gif"
 ---
 
 **制作形態：2人でのチーム制作（高校3年次）**

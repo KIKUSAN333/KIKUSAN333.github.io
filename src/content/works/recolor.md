@@ -5,7 +5,7 @@ date: "2026-08"
 technologies:
   - "Unity"
   - "C#"
-image: "/images/works/ReColoR.gif"
+image: "/images/works/ReColoR/ReColoR.gif"
 ---
 
 **制作形態：個人制作（大学4年次）**<br>
