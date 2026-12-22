@@ -22,7 +22,7 @@ const sortedWorks = works.sort(
 
             {
                 sortedWorks.map((work) => (
-                    <a href={`/works/${work.id}/`} class="work-card">
+                    <a href={`/works/${work.id}/`} class="work-card" data-reveal>
                         <img
                             class="image-frame"
                             src={work.data.image}
@@ -42,9 +42,3 @@ const sortedWorks = works.sort(
     </div>
 
 </Layout>
-
-<script>
-    import { initScrollReveal } from "../../scripts/scroll-reveal";
-
-    initScrollReveal(".works-grid .work-card");
-</script>

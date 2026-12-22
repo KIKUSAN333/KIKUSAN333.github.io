@@ -1,12 +1,20 @@
 ---
 import "../styles/home-intro.css";
+import LightningMark from "./LightningMark.astro";
 ---
+
+<dialog id="sound-choice" class="print-paper" aria-labelledby="sound-title">
+    <form method="dialog">
+        <LightningMark />
+        <p id="sound-title">このサイトでは音楽が流れます</p>
+        <div class="sound-choice-buttons">
+            <button value="on">SOUND ON</button>
+            <button value="off" autofocus>SOUND OFF</button>
+        </div>
+    </form>
+</dialog>
 
 <div id="home-intro" class="print-paper" aria-hidden="true" hidden>
     <div class="intro-art"></div>
     <div class="intro-star"></div>
 </div>
-
-<script>
-    import "../scripts/home-intro";
-</script>

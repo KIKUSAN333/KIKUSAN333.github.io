@@ -17,4 +17,8 @@ const path = Astro.url.pathname;
             </a>
         ))}
     </nav>
+    <button transition:persist="bgm-toggle" class="bgm" type="button" aria-label="BGM" aria-pressed="false" hidden>
+        BGM <span>OFF</span>
+    </button>
+    <audio transition:persist="bgm-audio" id="bgm" src="/audio/ArtWorkBGM.mp3" preload="none" loop></audio>
 </header>
