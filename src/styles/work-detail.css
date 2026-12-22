@@ -1,43 +1,30 @@
-/* ========================================
-   Work Detail
-======================================== */
+/* 作品詳細 */
 
 .work-detail {
     padding-bottom: 150px;
 }
 
-/* ========================================
-   Header
-======================================== */
+/* ヘッダー */
 
 .work-header {
-    min-height: 720px;
-
-    padding: 80px var(--padding-container-x) 70px;
-
+    min-height: 540px;
+    gap: 48px;
+    padding: 120px var(--padding-container-x) 70px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-
     position: relative;
-
     border-bottom: 1px solid var(--print-line);
 }
 
 .work-header-top {
     display: flex;
-
     justify-content: space-between;
     align-items: center;
-
-    font-size: 10px;
-
+    font-size: 13px;
     color: var(--color-text-sub);
-
     letter-spacing: var(--letter-spacing-label);
-
     position: relative;
-
     z-index: 2;
 }
 
@@ -51,41 +38,27 @@
     padding-left: 8px;
 }
 
-/* ========================================
-   Title
-======================================== */
+/* タイトル */
 
 .work-header h1 {
     position: relative;
-
     z-index: 2;
-
     margin: 0;
-
-    font-size: clamp(70px, 14vw, 190px);
-
+    font-size: clamp(40px, 7vw, 96px);
     overflow-wrap: anywhere;
-
-    text-align: center;
+    text-align: left;
 }
 
-/* ========================================
-   Header Bottom
-======================================== */
+/* 作品概要 */
 
 .work-header-bottom {
     position: relative;
-
     z-index: 2;
-
     display: grid;
-
     grid-template-columns:
         minmax(0, 1fr)
         minmax(220px, 0.6fr);
-
-    gap: 80px;
-
+    gap: 40px;
     align-items: end;
 }
 
@@ -94,100 +67,74 @@
     max-width: 550px;
 }
 
-/* ========================================
-   Meta
-======================================== */
+/* 使用技術 */
 
 .work-meta {
     justify-self: end;
-
     width: 100%;
     max-width: 300px;
-
     text-align: right;
 }
 
 .work-meta > span {
     display: block;
-
     margin-bottom: 12px;
-
-    font-size: 9px;
-
+    font-size: 13px;
     color: var(--color-text-sub);
-
     letter-spacing: var(--letter-spacing-label);
 }
 
 .work-meta ul {
     display: flex;
-
     flex-wrap: wrap;
-
     justify-content: flex-end;
-
     gap: 6px;
-
     margin: 0;
-
     padding: 0;
-
     list-style: none;
 }
 
 .work-meta li {
     padding: 7px 10px;
-
     border: 1px solid var(--print-line);
-
     color: var(--color-text-sub);
-
-    font-size: 9px;
-
+    font-size: 13px;
     letter-spacing: var(--letter-spacing-meta);
 }
 
-/* ========================================
-   Content
-======================================== */
+/* 本文 */
+
+.work-content,
+.work-footer {
+    width: min(800px, calc(100% - 48px));
+}
 
 .work-content {
-    --section-heading-spacing: -0.06em;
+    --section-heading-spacing: -.02em;
     max-width: 800px;
-
     margin: 0 auto;
 }
 
 .work-content h2 {
     margin: 100px 0 30px;
-
     padding-top: 30px;
-
     border-top: 1px solid var(--print-line);
-
-    font-size: clamp(35px, 5vw, 60px);
+    font-size: clamp(28px, 4vw, 40px);
 }
 
 .work-content h3 {
     margin: 60px 0 20px;
-
     font-size: 25px;
-
-    line-height: 1.2;
-
+    line-height: 1.6;
     letter-spacing: -0.03em;
 }
 
 .work-content ul,
 .work-content ol {
     margin: 25px 0;
-
     padding-left: 20px;
-
     color: var(--color-text-sub);
-
-    font-size: 14px;
-
+    font-size: 16px;
     line-height: 2;
 }
 
@@ -195,167 +142,54 @@
     margin-bottom: 5px;
 }
 
-/* ========================================
-   Content Images
-======================================== */
+/* 本文の画像 */
 
 .work-content img {
     display: block;
-
     width: 100%;
-
     height: auto;
-
     margin: 50px 0;
 }
 
-/* ========================================
-   Code
-======================================== */
+/* コード */
 
 .work-content code {
     padding: 3px 6px;
-
-    background: var(--color-bg);
-
-    color: #aaa;
-
+    background: #eeeeee;
+    color: #333;
     font-size: 0.9em;
 }
 
 .work-content pre {
     overflow-x: auto;
-
     margin: 35px 0;
-
     padding: 25px;
-
     background: var(--color-bg);
-
     border: 1px solid var(--print-line);
 }
 
 .work-content pre code {
     padding: 0;
-
     background: transparent;
-
-    font-size: 12px;
-
+    font-size: 14px;
     line-height: 1.7;
 }
 
-/* ========================================
-   Work Footer
-======================================== */
+/* フッター */
 
 .work-footer {
     max-width: 800px;
-
     margin: 150px auto 0;
-
     padding-top: 30px;
-
     border-top: 1px solid var(--print-line);
 }
 
 .back-link {
-    font-size: 10px;
-
+    font-size: 13px;
     letter-spacing: var(--letter-spacing-nav);
 }
 
-/* ========================================
-   Mobile
-======================================== */
-
-@media (max-width: 800px) {
-    .work-header {
-        padding-top: 50px;
-
-        padding-bottom: 70px;
-    }
-
-    .work-header-top {
-        margin-bottom: 80px;
-    }
-
-    .work-header h1 {
-        font-size: clamp(60px, 18vw, 120px);
-    }
-
-    .work-header-bottom {
-        grid-template-columns: 1fr;
-
-        gap: 50px;
-
-        margin-top: 60px;
-    }
-
-    .work-meta {
-        justify-self: start;
-    }
-
-    .work-content h2 {
-        margin-top: 70px;
-    }
-
-    .work-content h3 {
-        margin-top: 45px;
-    }
-
-    .work-footer {
-        margin-top: 100px;
-    }
-}/* Detail pages use the same restrained type scale. */
-.work-header {
-    min-height: 540px;
-    padding-top: 120px;
-    gap: 48px;
-}
-
-.work-header-top, .work-meta > span, .work-meta li, .back-link {
-    font-size: 13px;
-}
-
-.work-header h1 {
-    font-size: clamp(40px, 7vw, 96px);
-    text-align: left;
-}
-
-.work-header-bottom {
-    gap: 40px;
-}
-
-.work-content, .work-footer {
-    width: min(800px, calc(100% - 48px));
-}
-
-.work-content {
-    --section-heading-spacing: -.02em;
-}
-
-.work-content h2 {
-    font-size: clamp(28px, 4vw, 40px);
-}
-
-.work-content h3 {
-    line-height: 1.6;
-}
-
-.work-content ul, .work-content ol {
-    font-size: 16px;
-}
-
-.work-content code {
-    background: #eeeeee;
-    color: #333;
-}
-
-.work-content pre code {
-    font-size: 14px;
-    background: transparent;
-}
+/* モバイル */
 
 @media (max-width: 800px) {
     .work-header {
@@ -373,10 +207,12 @@
     }
 
     .work-header-bottom {
+        grid-template-columns: 1fr;
         margin-top: 0;
     }
 
     .work-meta {
+        justify-self: start;
         text-align: left;
     }
 
@@ -384,4 +220,15 @@
         justify-content: flex-start;
     }
 
+    .work-content h2 {
+        margin-top: 70px;
+    }
+
+    .work-content h3 {
+        margin-top: 45px;
+    }
+
+    .work-footer {
+        margin-top: 100px;
+    }
 }

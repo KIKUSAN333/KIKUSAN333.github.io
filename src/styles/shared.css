@@ -5,10 +5,6 @@
     letter-spacing: var(--font-heading-letter-spacing);
 }
 
-.text-muted {
-    color: var(--color-text-sub);
-}
-
 /* ページ上部・下部の補助ラベル */
 .hero-caption {
     font-size: 12px;
@@ -19,24 +15,6 @@
 .hero-caption-row {
     display: flex;
     justify-content: space-between;
-}
-
-/* セクション番号と名前。並び方などの違いは修飾クラスで指定します。 */
-.section-label {
-    display: flex;
-    flex-direction: var(--section-label-direction, row);
-    gap: var(--section-label-gap, 20px);
-    margin-bottom: var(--section-label-margin, 45px);
-    font-size: var(--section-label-size, 12px);
-    letter-spacing: var(--letter-spacing-label);
-    color: var(--color-text-sub);
-}
-
-.section-label--stacked {
-    --section-label-direction: column;
-    --section-label-gap: 4px;
-    --section-label-margin: 0;
-    --section-label-size: 12px;
 }
 
 /* 紹介文の共通書式 */
