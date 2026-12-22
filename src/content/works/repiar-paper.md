@@ -6,6 +6,17 @@ technologies:
   - "Unity"
   - "C#"
 image: "/images/works/RepairPaper/RepairPaper.gif"
+gallery:
+  - src: "/images/works/RepairPaper/RepairPaperPlayImage00.jpg"
+    alt: "Repair Paperのタイトルメニュー"
+  - src: "/images/works/RepairPaper/RepairPaperPlayImage01.jpg"
+    alt: "細長い紙片を並べて文章を復元するパズル"
+  - src: "/images/works/RepairPaper/RepairPaperPlayImage02.jpg"
+    alt: "絵の断片を組み合わせて修復するパズル"
+  - src: "/images/works/RepairPaper/RepairPaperPlayImage03.jpg"
+    alt: "修復した作品を額縁に並べたギャラリー"
+  - src: "/images/works/RepairPaper/RepairPaperPlayImage04.jpg"
+    alt: "ギャラリーで選択した絵と作品情報"
 ---
 
 **制作形態：2人でのチーム制作（大学3年次）**<br>

@@ -5,6 +5,15 @@ date: "2025-07"
 technologies:
   - "Java"
 image: "/images/works/armWresling/armWresling.gif"
+gallery:
+  - src: "/images/works/armWresling/ArmWreslingPlayImage00.jpg"
+    alt: "対戦モードやランキングを選ぶメニュー"
+  - src: "/images/works/armWresling/ArmWreslingPlayImage01.jpg"
+    alt: "腕の傾きと赤青のゲージで優勢を示す対戦画面"
+  - src: "/images/works/armWresling/ArmWreslingPlayImage02.jpg"
+    alt: "勝者の名前を表示した試合終了画面"
+  - src: "/images/works/armWresling/ArmWreslingPlayImage03.jpg"
+    alt: "上位3組の対戦記録を並べたランキング"
 ---
 
 **制作形態：授業制作（大学3年次前期）**

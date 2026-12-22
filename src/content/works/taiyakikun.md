@@ -6,6 +6,9 @@ technologies:
   - "Unreal Engine"
   - "Blueprint"
 image: "/images/works/TAIYAKIKUN/TAIYAKIKUN.gif"
+gallery:
+  - src: "/images/works/TAIYAKIKUN/TAIYAKIKUNSchoolFestival.jpg"
+    alt: "学園祭でスクリーンに投影したTAIYAKIKUNのプレイ画面"
 ---
 
 **制作形態：2人でのチーム制作（高校3年次）**

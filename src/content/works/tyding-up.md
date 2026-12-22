@@ -7,6 +7,13 @@ technologies:
   - "C#"
   - "Blender"
 image: "/images/works/TydingUp/TydingUp.gif"
+gallery:
+  - src: "/images/works/TydingUp/TydingUpPlayImage00.jpg"
+    alt: "シンバルが並ぶ部屋"
+  - src: "/images/works/TydingUp/TydingUpPlayImage01.jpg"
+    alt: "教室の机の上に置かれたサッカーボール"
+  - src: "/images/works/TydingUp/TydingUpPlayImage02.jpg"
+    alt: "ドラムと棚のある部屋"
 ---
 
 **制作形態：7人でのサークル制作（大学3年次）**

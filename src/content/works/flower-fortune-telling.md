@@ -6,6 +6,17 @@ technologies:
   - "Unity"
   - "C#"
 image: "/images/works/FlowerFortuneTelling/FlowerFortuneTelling.gif"
+gallery:
+  - src: "/images/works/FlowerFortuneTelling/FlowerFortuneTellingPlayImage00.jpg"
+    alt: "森を背景にした花うらないのタイトル画面"
+  - src: "/images/works/FlowerFortuneTelling/FlowerFortuneTellingPlayImage01.jpg"
+    alt: "コスモスやひまわりを選ぶ画面"
+  - src: "/images/works/FlowerFortuneTelling/FlowerFortuneTellingPlayImage02.jpg"
+    alt: "森の中で進む方向を選ぶ場面"
+  - src: "/images/works/FlowerFortuneTelling/FlowerFortuneTellingPlayImage03.jpg"
+    alt: "コスモスの花びらを一枚摘む場面"
+  - src: "/images/works/FlowerFortuneTelling/FlowerFortuneTellingPlayImage04.jpg"
+    alt: "森の中で選択肢が表示された場面"
 ---
 
 **制作形態：2人でのチーム制作（大学3年次）**<br>

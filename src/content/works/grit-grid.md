@@ -9,6 +9,8 @@ technologies:
   - "Affinity"
 image: "/images/works/GritGrid/GritGrid.gif"
 gallery:
+  - src: "/images/works/GritGrid/GritGridPlayImage00.jpg"
+    alt: "青いステージで複数の敵を二丁の銃で攻撃する場面"
   - src: "/images/works/GritGrid/GritGridPoster00.jpg"
     alt: "GritGridのポスター（1枚目）"
   - src: "/images/works/GritGrid/GritGridPoster01.jpg"

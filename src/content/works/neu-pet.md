@@ -6,6 +6,21 @@ technologies:
   - "Unity"
   - "C#"
 image: "/images/works/NeuPet/NeuPet.gif"
+gallery:
+  - src: "/images/works/NeuPet/NeuPetPlayImage00.jpg"
+    alt: "ハートのゲージとペットを表示したふれあい画面"
+  - src: "/images/works/NeuPet/NeuPetPlayImage01.jpg"
+    alt: "脈拍を測定しながらペットにリンゴを与える場面"
+  - src: "/images/works/NeuPet/NeuPetPlayImage02.jpg"
+    alt: "経過時間と測定値を表示した画面"
+  - src: "/images/works/NeuPet/NeuPetPlayImage03.jpg"
+    alt: "ペットがダンベルを持ち上げるトレーニング"
+  - src: "/images/works/NeuPet/NeuPetPlayImage04.jpg"
+    alt: "ペットの世話や運動を選ぶメニュー"
+  - src: "/images/works/NeuPet/NeuPetPlayImage05.jpg"
+    alt: "ペットがハム星に変化した場面"
+  - src: "/images/works/NeuPet/NeuPetPoster00.jpg"
+    alt: "脳活動に応じてペットが成長する仕組みと各ゲームモードを紹介するNeuPetの発表ポスター"
 ---
 
 **制作形態：3人でのチーム制作（大学4年次）**<br>

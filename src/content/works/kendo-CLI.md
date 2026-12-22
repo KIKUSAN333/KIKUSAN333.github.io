@@ -5,6 +5,17 @@ date: "2025-06"
 technologies:
   - "Java"
 image: "/images/works/KendoCLI/KendoCLI.gif"
+gallery:
+  - src: "/images/works/KendoCLI/KendoPlayImage00.jpg"
+    alt: "KENDOのモード選択画面"
+  - src: "/images/works/KendoCLI/KendoPlayImage01.jpg"
+    alt: "文字で描いた剣士が向かい合う対戦画面"
+  - src: "/images/works/KendoCLI/KendoPlayImage02.jpg"
+    alt: "相手の体力が尽きて勝敗が決まった場面"
+  - src: "/images/works/KendoCLI/KendoPlayImage03.jpg"
+    alt: "プレイヤー名とタイムを並べたランキング"
+  - src: "/images/works/KendoCLI/KendoPlayImage04.jpg"
+    alt: "2人分の操作方法を表示した対戦画面"
 ---
 
 **制作形態：2人での授業制作（大学3年次前期）**

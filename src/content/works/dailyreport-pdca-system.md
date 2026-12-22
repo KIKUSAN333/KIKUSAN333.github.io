@@ -9,6 +9,19 @@ technologies:
   - "CSS"
   - "GitHub Actions"
 image: "/images/works/dailyreport-pdca-system/dailyreport-pdca-system.gif"
+gallery:
+  - src: "/images/works/dailyreport-pdca-system/PDCASystemImage00.jpg"
+    alt: "日報システムのログイン画面"
+  - src: "/images/works/dailyreport-pdca-system/PDCASystemImage01.jpg"
+    alt: "本部管理サイトのメニュー"
+  - src: "/images/works/dailyreport-pdca-system/PDCASystemImage02.jpg"
+    alt: "Action一覧の検索条件と検索結果"
+  - src: "/images/works/dailyreport-pdca-system/PDCASystemImage03.jpg"
+    alt: "イベント日報の詳細とコメント入力欄"
+  - src: "/images/works/dailyreport-pdca-system/PDCASystemImage04.jpg"
+    alt: "Actionの詳細と進捗バー"
+  - src: "/images/works/dailyreport-pdca-system/PDCASystemImage05.jpg"
+    alt: "店舗側のイベント登録フォーム"
 ---
 
 **制作形態：3人での授業制作（大学3年次後期）**<br>

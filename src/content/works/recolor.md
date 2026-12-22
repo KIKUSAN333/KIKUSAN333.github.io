@@ -6,6 +6,15 @@ technologies:
   - "Unity"
   - "C#"
 image: "/images/works/ReColoR/ReColoR.gif"
+gallery:
+  - src: "/images/works/ReColoR/ReColorPlayImage00.jpg"
+    alt: "ReColoRのタイトル画面"
+  - src: "/images/works/ReColoR/ReColorPlayImage01.jpg"
+    alt: "スイカの見本を見ながら緑色を調整する画面"
+  - src: "/images/works/ReColoR/ReColorPlayImage02.jpg"
+    alt: "見本と完成した絵を並べて一致率を表示した結果画面"
+  - src: "/images/works/ReColoR/ReColorPlayImage03.jpg"
+    alt: "ひまわりの見本に合わせて花びらの色を調整する画面"
 ---
 
 **制作形態：個人制作（大学4年次）**<br>

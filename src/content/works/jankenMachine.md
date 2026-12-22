@@ -5,6 +5,11 @@ date: "2024-07"
 technologies:
   - "Arduino Uno"
 image: "/images/works/jyankenMachine/jyankenMachine.gif"
+gallery:
+  - src: "/images/works/jyankenMachine/JankenMachiimage00.jpg"
+    alt: "グー・チョキ・パーの絵を付けた回転式の針と、Arduino Unoに接続した3つのボタン"
+  - src: "/images/works/jyankenMachine/JankenMachiimage01.jpg"
+    alt: "Arduino Unoとサーボモーター、スピーカー、LED、3つのボタンの接続を示す回路図"
 ---
 
 **制作形態：個人での授業制作（大学2年次前期）**

@@ -6,6 +6,13 @@ technologies:
   - "Unity"
   - "C#"
 image: "/images/works/CicadaFinal/CicadaFinal.gif"
+gallery:
+  - src: "/images/works/CicadaFinal/CicadaFinalPlayImage00.jpg"
+    alt: "木にとまる蝉とタイトルメニュー"
+  - src: "/images/works/CicadaFinal/CicadaFinalPlayImage01.jpg"
+    alt: "蝉やカニが現れるプレイ画面"
+  - src: "/images/works/CicadaFinal/CicadaFinalPlayImage02.jpg"
+    alt: "蝉が画面いっぱいに拡大された場面"
 ---
 
 **制作形態：個人制作（大学3年次）**<br>

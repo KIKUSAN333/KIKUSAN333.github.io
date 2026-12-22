@@ -5,6 +5,11 @@ date: "2025-02"
 technologies:
   - "C"
 image: "/images/works/TagGame/TagGame.gif"
+gallery:
+  - src: "/images/works/TagGame/TagGamePlayImage00.jpg"
+    alt: "2人分のマップと操作説明を並べた鬼ごっこの画面"
+  - src: "/images/works/TagGame/TagGamePlayImage01.jpg"
+    alt: "左右に両プレイヤーの勝敗を表示した結果画面"
 ---
 
 **制作形態：個人での授業制作（大学2年次後期）**

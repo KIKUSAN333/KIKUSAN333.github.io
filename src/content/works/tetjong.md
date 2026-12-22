@@ -6,6 +6,13 @@ technologies:
   - "Unity"
   - "C#"
 image: "/images/works/Tetjong/Tetjong.gif"
+gallery:
+  - src: "/images/works/Tetjong/TetjongPlayImage00.jpg"
+    alt: "一萬の牌をあしらったTetjongのタイトル画面"
+  - src: "/images/works/Tetjong/TetjongPlayImage01.jpg"
+    alt: "自分とCPUの盤面を並べた対戦序盤"
+  - src: "/images/works/Tetjong/TetjongPlayImage02.jpg"
+    alt: "両者の盤面に牌が積み上がり得点が増えた場面"
 ---
 
 **制作形態：個人制作（大学3年次）**<br>

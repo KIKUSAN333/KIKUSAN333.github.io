@@ -7,6 +7,15 @@ technologies:
   - "C#"
   - "WebGL"
 image: "/images/works/Tredecim/Tredecim.gif"
+gallery:
+  - src: "/images/works/Tredecim/TredecimPlayImage00.jpg"
+    alt: "Tredecimのタイトルメニュー"
+  - src: "/images/works/Tredecim/TredecimPlayImage01.jpg"
+    alt: "中央のお題と残りライフを表示したプレイ画面"
+  - src: "/images/works/Tredecim/TredecimPlayImage02.jpg"
+    alt: "スペースキーで次へ進む案内と回答候補"
+  - src: "/images/works/Tredecim/TredecimPlayImage03.jpg"
+    alt: "新しいお題と残り時間を表示した場面"
 ---
 
 **制作形態：個人制作（大学4年次）**<br>
