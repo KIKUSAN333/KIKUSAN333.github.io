@@ -68,19 +68,17 @@ html:has(#sound-choice[open]) {
     z-index: 2000;
     overflow: hidden;
     --home-intro-radius: 0px;
-    --star-shoulder: calc(var(--home-intro-radius) * .23);
-    /* 内側の多角形を広げて、星形にページを表示する。 */
+    /* --bolt-shape の頂点を中心基準に変換。雷の幅は半径と同じで、高さはその2倍。 */
+    --r: var(--home-intro-radius);
     clip-path: polygon(evenodd,
         0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-        50% calc(50% - var(--home-intro-radius)),
-        calc(50% + var(--star-shoulder)) calc(50% - var(--star-shoulder)),
-        calc(50% + var(--home-intro-radius)) 50%,
-        calc(50% + var(--star-shoulder)) calc(50% + var(--star-shoulder)),
-        50% calc(50% + var(--home-intro-radius)),
-        calc(50% - var(--star-shoulder)) calc(50% + var(--star-shoulder)),
-        calc(50% - var(--home-intro-radius)) 50%,
-        calc(50% - var(--star-shoulder)) calc(50% - var(--star-shoulder)),
-        50% calc(50% - var(--home-intro-radius)), 0 0
+        calc(50% + var(--r) * .26) calc(50% - var(--r)),
+        calc(50% + var(--r) * .06) calc(50% - var(--r) * .20),
+        calc(50% + var(--r) * .50) calc(50% - var(--r) * .06),
+        calc(50% - var(--r) * .21) calc(50% + var(--r)),
+        calc(50% - var(--r) * .05) calc(50% + var(--r) * .18),
+        calc(50% - var(--r) * .50) calc(50% + var(--r) * .02),
+        calc(50% + var(--r) * .26) calc(50% - var(--r)), 0 0
     );
     animation: intro-open 1400ms steps(1, end) both;
 }
@@ -95,26 +93,26 @@ html:has(#sound-choice[open]) {
         conic-gradient(from 45deg, #bbb3a6 25%, #ded7ca 0 50%, #a39d91 0 75%, #e8e1d4 0) 50% / 50% 50%;
 }
 
-.intro-star {
+.intro-bolt {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: clamp(64px, 18vmin, 152px);
-    aspect-ratio: 1;
+    width: clamp(32px, 9vmin, 76px);
+    aspect-ratio: 1 / 2;
     translate: -50% -50%;
     background: var(--print-ink);
-    clip-path: polygon(50% 0, 61.5% 38.5%, 100% 50%, 61.5% 61.5%, 50% 100%, 38.5% 61.5%, 0 50%, 38.5% 38.5%);
-    animation: intro-star 1400ms steps(1, end) both;
+    clip-path: var(--bolt-shape);
+    animation: intro-bolt 1400ms steps(1, end) both;
 }
 
 @keyframes intro-open {
     0% { --home-intro-radius: 0px; }
     30% { --home-intro-radius: clamp(32px, 9vmin, 76px); animation-timing-function: steps(4, end); }
-    56% { --home-intro-radius: 22vmax; animation-timing-function: steps(7, end); }
-    98%, 100% { --home-intro-radius: 260vmax; }
+    56% { --home-intro-radius: 36vmax; animation-timing-function: steps(7, end); }
+    98%, 100% { --home-intro-radius: 480vmax; }
 }
 
-@keyframes intro-star {
+@keyframes intro-bolt {
     0% { transform: scale(.6); }
     12% { transform: scale(.8); }
     22% { transform: scale(1); }
