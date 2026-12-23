@@ -13,18 +13,18 @@ const articles = await getNoteArticles().catch((error: unknown) => {
 <Layout title="Blog">
     <div class="print-paper">
         <header class="collection-header">
-            <div class="hero-caption hero-caption-row enter-label">
+            <div class="hero-caption hero-caption-row">
                 <a href="/" class="quiet-link">← ホーム</a>
                 <a href={site.social.note} class="quiet-link">note <span aria-hidden="true">↗</span></a>
             </div>
-            <h1 class="display-heading enter-title">Blog.</h1>
+            <h1 class="display-heading">Blog.</h1>
         </header>
 
         {articles?.length ? (
             <ul class="blog-list" aria-label="noteの記事一覧">
                 {articles.map((article) => (
                     <li>
-                        <a class="blog-card" data-reveal href={`${site.social.note}/${article.path}`}>
+                        <a class="blog-card hover-lift hover-underline" href={`${site.social.note}/${article.path}`}>
                             {article.image && <img class="image-frame" src={article.image} alt="" width="640" height="336" loading="lazy" />}
                             <div class="blog-card-copy">
                                 <time datetime={article.date}>{article.date.replaceAll("-", ".")}</time>

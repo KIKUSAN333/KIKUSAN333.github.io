@@ -11,24 +11,21 @@ const sortedWorks = works.sort(
 <Layout title="Works">
     <div class="works-page print-paper">
         <header class="collection-header">
-            <div class="hero-caption hero-caption-row enter-label">
+            <div class="hero-caption hero-caption-row">
                 <a href="/" class="quiet-link">← ホーム</a>
                 <span>{works.length} PROJECTS</span>
             </div>
-            <h1 class="display-heading enter-title">Works.</h1>
+            <h1 class="display-heading">Works.</h1>
         </header>
 
         <section class="works-grid" aria-label="作品一覧">
 
             {
                 sortedWorks.map((work) => (
-                    <a href={`/works/${work.id}/`} class="work-card" data-reveal>
-                        <img
-                            class="image-frame"
-                            src={work.data.image}
-                            alt=""
-                            loading="lazy"
-                        />
+                    <a href={`/works/${work.id}/`} class="work-card hover-lift hover-underline">
+                        <div class="work-image image-frame">
+                            <img src={work.data.image} alt="" loading="lazy" />
+                        </div>
                         <div class="work-card-heading">
                             <h2>{work.data.title}</h2>
                             <span aria-hidden="true">↗</span>

@@ -1,0 +1,71 @@
+@media (prefers-reduced-motion: no-preference) {
+    .transition-bolt {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        height: clamp(40px, 7vmin, 56px);
+        width: clamp(20px, 3.5vmin, 28px);
+        pointer-events: none;
+        view-transition-name: bolt;
+    }
+
+    html:not([data-artwork])::view-transition {
+        background: #f4f1e9;
+        pointer-events: none;
+    }
+
+    html:not([data-artwork])::view-transition-old(root) {
+        animation: gallery-fade 136ms linear both;
+    }
+
+    html:not([data-artwork])::view-transition-new(root) {
+        animation: gallery-fade 168ms linear 232ms reverse both;
+    }
+
+    html[data-artwork]::view-transition-group(bolt) {
+        display: none;
+    }
+
+    html::view-transition-group(bolt) {
+        z-index: 1;
+        pointer-events: none;
+        animation: none;
+    }
+
+    /* 同じ位置に重ねた新旧の雷を左右に分ける。 */
+    html::view-transition-old(bolt),
+    html::view-transition-new(bolt) {
+        --direction: 1;
+        background: var(--print-ink);
+        clip-path: var(--bolt-shape);
+        mix-blend-mode: normal;
+        animation: bolt-split 400ms ease-out both;
+    }
+
+    html::view-transition-old(bolt) {
+        --direction: -1;
+    }
+
+    html::view-transition-group(artwork) {
+        animation-duration: 410ms;
+        animation-timing-function: cubic-bezier(.22,.7,.22,1);
+    }
+
+    html::view-transition-old(artwork),
+    html::view-transition-new(artwork) {
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+@keyframes gallery-fade {
+    to { opacity: 0; }
+}
+
+@keyframes bolt-split {
+    0% { opacity: 0; transform: rotate(-45deg) scale(0); }
+    38% { opacity: 1; transform: rotate(0deg) scale(1); }
+    50% { opacity: 1; transform: rotate(15deg) scale(.78); }
+    73% { opacity: 1; transform: translateX(calc(var(--direction) * 44px)) rotate(35deg) scale(.52); }
+    94%, 100% { opacity: 0; transform: translateX(calc(var(--direction) * 74px)) rotate(45deg) scale(0); }
+}

@@ -124,3 +124,39 @@ html:has(#sound-choice[open]) {
 @media (prefers-reduced-motion: reduce) {
     #home-intro:not([hidden]) { display: none; }
 }
+
+/* 初回のみ、ホームの画像とラベルを表示する。 */
+.enter-late {
+    --enter-delay: 500ms;
+}
+
+/* 「動きを減らす」が無効な場合のみ再生し、演出なしでも内容を表示します。 */
+@media (prefers-reduced-motion: no-preference) {
+    .home-hero:not(.returning) .enter-label {
+        animation: enter-rise 650ms cubic-bezier(0.16, 1, 0.3, 1)
+            var(--enter-delay, 0ms) backwards;
+    }
+
+    .home-hero:not(.returning) .enter-image {
+        animation: enter-scale 1100ms cubic-bezier(0.16, 1, 0.3, 1) 100ms backwards;
+    }
+}
+
+@keyframes enter-rise {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 終了時は要素本来の不透明度と大きさに戻します。 */
+@keyframes enter-scale {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+}

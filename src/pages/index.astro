@@ -45,12 +45,12 @@ const works = await getCollection("works");
     <section id="about" class="home-about print-paper" aria-labelledby="home-about-title">
         <div class="about-profile">
             <div class="about-intro">
-                <p class="home-about-label hero-caption" data-reveal>01 / ABOUT</p>
-                <h2 id="home-about-title" class="about-name display-heading" data-reveal>{site.name}</h2>
-                <p class="about-bio" data-reveal>山梨大学でコンピュータ理工学を学んでいます。UnityとC#を中心に、自分自身が遊びたいと思えるゲームを制作しています。また、大学ではHCI分野の研究に取り組んでいます。</p>
-                <a href={navigation.about.href} class="text-link" data-reveal>プロフィールを見る <span aria-hidden="true">↗</span></a>
+                <p class="home-about-label hero-caption">01 / ABOUT</p>
+                <h2 id="home-about-title" class="about-name display-heading">{site.name}</h2>
+                <p class="about-bio">山梨大学でコンピュータ理工学を学んでいます。UnityとC#を中心に、自分自身が遊びたいと思えるゲームを制作しています。また、大学ではHCI分野の研究に取り組んでいます。</p>
+                <a href={navigation.about.href} class="text-link hover-underline">プロフィールを見る <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="hero-image" data-reveal>
+            <div class="hero-image">
                 <img class="image-cover" src="/images/icons/icon.png" alt="" width="4961" height="3508" loading="lazy" />
             </div>
         </div>
@@ -61,13 +61,13 @@ const works = await getCollection("works");
 
     <section id="works" class="works print-paper" aria-labelledby="selected-works-title">
         <div class="works-heading">
-            <h2 id="selected-works-title" class="display-heading" data-reveal>Selected Works</h2>
-            <a href={navigation.works.href} class="text-link" data-reveal>作品一覧 <span aria-hidden="true">↗</span></a>
+            <h2 id="selected-works-title" class="display-heading">Selected Works</h2>
+            <a href={navigation.works.href} class="text-link hover-underline">作品一覧 <span aria-hidden="true">↗</span></a>
         </div>
 
         <div class="featured-works" id="featured-works">
             {works.map((work, index) => (
-                <a href={`/works/${work.id}/`} class="featured-work" data-reveal hidden={index >= 3}>
+                <a href={`/works/${work.id}/`} class="featured-work hover-lift hover-underline" hidden={index >= 3}>
                     <div class="work-image image-frame">
                         <img class="image-cover" src={work.data.image} alt="" loading="lazy" />
                     </div>
@@ -87,18 +87,18 @@ const works = await getCollection("works");
     <section id="contact" class="contact print-paper" aria-labelledby="contact-title">
         <div class="contact-content">
             <div class="contact-heading">
-                <p class="hero-caption" data-reveal>CONTACT</p>
-                <h2 id="contact-title" class="display-heading" data-reveal>LET’S TALK.</h2>
-                <p class="contact-description" data-reveal>制作や研究について、お気軽にご連絡ください。</p>
+                <p class="hero-caption">CONTACT</p>
+                <h2 id="contact-title" class="display-heading">LET’S TALK.</h2>
+                <p class="contact-description">制作や研究について、お気軽にご連絡ください。</p>
             </div>
 
             <div class="contact-methods">
-                <a href={`mailto:${site.email}`} class="contact-link" data-reveal>
+                <a href={`mailto:${site.email}`} class="contact-link hover-underline">
                     <span class="contact-method-label">EMAIL</span>
                     <span class="contact-method-value">{site.email}</span>
                     <span class="contact-method-arrow" aria-hidden="true">↗</span>
                 </a>
-                <a href={site.social.x.url} target="_blank" rel="noopener noreferrer" class="contact-link" data-reveal>
+                <a href={site.social.x.url} target="_blank" rel="noopener noreferrer" class="contact-link hover-underline">
                     <span class="contact-method-label">X / SOCIAL</span>
                     <span class="contact-method-value">{site.social.x.label}</span>
                     <span class="contact-method-arrow" aria-hidden="true">↗</span>

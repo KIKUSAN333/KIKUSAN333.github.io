@@ -62,7 +62,9 @@ function initHomeIntro() {
     }
 }
 
-document.addEventListener("astro:page-load", initHomeIntro);
-window.addEventListener("pageshow", (event) => {
-    if (event.persisted) initHomeIntro();
+document.addEventListener("astro:page-load", initHomeIntro, { once: true });
+
+// サイト内から戻るときはページ遷移だけで表示する。
+document.addEventListener("astro:before-swap", ({ newDocument }) => {
+    newDocument.querySelector(".home-hero")?.classList.add("returning");
 });

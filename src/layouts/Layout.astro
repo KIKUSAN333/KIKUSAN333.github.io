@@ -4,6 +4,7 @@ import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import LightningMark from "../components/LightningMark.astro";
+import PageTransition from "../components/PageTransition.astro";
 import "../styles/global.css";
 import "../styles/shared.css";
 import "../styles/animations.css";
@@ -35,11 +36,11 @@ const { title } = Astro.props;
 
     <Footer />
     <LightningMark />
+    <PageTransition />
 
     <script>
         import "../scripts/home-intro";
         import "../scripts/smooth-scroll";
-        import "../scripts/scroll-reveal";
     </script>
 </body>
 </html>

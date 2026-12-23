@@ -142,3 +142,31 @@
         gap: 56px;
     }
 }
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .timeline-list {
+            view-timeline-name: --history;
+            view-timeline-inset: 69% 30%;
+        }
+
+        .timeline-list::after {
+            content: "";
+            position: absolute;
+            inset: .6em auto .6em 4px;
+            width: 1px;
+            background: var(--print-ink);
+            transform-origin: top;
+            animation: trace-history linear both;
+            animation-timeline: --history;
+        }
+
+        .timeline-item::before {
+            animation: mark-year linear both;
+            animation-timeline: view(69% 27%);
+        }
+    }
+}
+
+@keyframes trace-history { from { scale: 1 0; } to { scale: 1; } }
+@keyframes mark-year { from { background: #f8f6f0; outline: 1px solid var(--print-frame-line); } }

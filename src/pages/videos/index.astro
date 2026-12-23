@@ -14,18 +14,18 @@ const dateFormat = new Intl.DateTimeFormat("ja-JP", { dateStyle: "medium", timeZ
 <Layout title="Videos">
     <div class="print-paper">
         <header class="collection-header">
-            <div class="hero-caption hero-caption-row enter-label">
+            <div class="hero-caption hero-caption-row">
                 <a href="/" class="quiet-link">← ホーム</a>
                 <a href={site.social.youtube} class="quiet-link">YouTube <span aria-hidden="true">↗</span></a>
             </div>
-            <h1 class="display-heading enter-title">Videos.</h1>
+            <h1 class="display-heading">Videos.</h1>
         </header>
 
         {videos?.length ? (
             <ul class="videos-grid" aria-label="YouTubeの新着動画">
                 {videos.map(({ id, title, date }) => (
                     <li>
-                        <a class="video-card" data-reveal href={`https://www.youtube.com/watch?v=${id}`}>
+                        <a class="video-card hover-lift hover-underline" href={`https://www.youtube.com/watch?v=${id}`}>
                             <img class="image-frame" src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
                             <time datetime={date}>{dateFormat.format(new Date(date))}</time>
                             <h2 class="section-heading">{title} <span aria-hidden="true">↗</span></h2>

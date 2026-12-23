@@ -45,11 +45,15 @@
 .lightning-ring::before { top: 2%; }
 .lightning-ring::after { bottom: 2%; }
 
+:root {
+    --bolt-shape: polygon(76% 0, 56% 40%, 100% 47%, 29% 100%, 45% 59%, 0 51%);
+}
+
 .lightning-bolt {
     width: 27%;
     height: 54%;
     background: currentColor;
-    clip-path: polygon(76% 0, 56% 40%, 100% 47%, 29% 100%, 45% 59%, 0 51%);
+    clip-path: var(--bolt-shape);
 }
 
 @media (prefers-reduced-motion: no-preference) {

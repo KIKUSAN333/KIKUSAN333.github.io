@@ -21,14 +21,8 @@
     border-bottom: 1px solid var(--print-line);
 }
 
-.work-card img {
-    display: block;
-    width: calc(100% - 2 * var(--image-frame-inset));
-    margin: var(--image-frame-inset) var(--image-frame-inset) 0;
+.work-card .work-image {
     aspect-ratio: 4 / 3;
-    object-fit: cover;
-    background: #dedbd3;
-    transition: opacity 0.25s ease;
 }
 
 .work-card-heading {
@@ -54,10 +48,6 @@
     overflow-wrap: anywhere;
 }
 
-.work-card:hover img {
-    opacity: 0.8;
-}
-
 /* ========================================
    Tablet / Mobile
 ======================================== */
@@ -71,11 +61,5 @@
 @media (max-width: 600px) {
     .works-grid {
         grid-template-columns: 1fr;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .work-card img {
-        transition: none;
     }
 }

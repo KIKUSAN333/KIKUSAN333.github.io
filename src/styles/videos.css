@@ -38,11 +38,6 @@
     overflow-wrap: anywhere;
 }
 
-.video-card:is(:hover, :focus-visible) h2 {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
 @media (max-width: 800px) {
     .videos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

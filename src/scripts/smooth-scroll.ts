@@ -1,5 +1,5 @@
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-const easingTime = 125;
+const easingTime = 75;
 const maxFrameInterval = 32;
 let frame = 0;
 let target = 0;
@@ -55,7 +55,7 @@ window.addEventListener("wheel", (event) => {
     if (!root) return;
 
     const multiplier = unit === WheelEvent.DOM_DELTA_LINE ? 16
-        : unit === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight : 1;
+        : unit === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight : 1.25;
     const start = frame && Math.sign(target - window.scrollY) === Math.sign(delta) ? target : window.scrollY;
     const end = Math.min(root.scrollHeight - root.clientHeight, Math.max(0, start + delta * multiplier));
     if (end === start) return;
