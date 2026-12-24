@@ -1,10 +1,15 @@
-.lightning-mark {
-    --mark-size: clamp(36px, 5vw, 56px);
-    --mark-period: 10s;
+.back-to-top {
     position: fixed;
     right: max(clamp(10px, 2vw, 24px), env(safe-area-inset-right));
     bottom: max(clamp(10px, 2vw, 24px), env(safe-area-inset-bottom));
     z-index: 900;
+    border-radius: 50%;
+}
+
+.lightning-mark {
+    --mark-size: clamp(36px, 5vw, 56px);
+    --mark-period: 10s;
+    position: relative;
     width: var(--mark-size);
     aspect-ratio: 1;
     display: grid;
@@ -60,8 +65,46 @@
     .lightning-ring {
         animation: lightning-mark-spin var(--mark-period) linear infinite;
     }
+
+    .back-to-top .lightning-mark,
+    .back-to-top .lightning-ring {
+        transition: transform 320ms cubic-bezier(.2, .9, .3, 1.5);
+    }
+
+    @media (hover: hover) {
+        .back-to-top:hover .lightning-mark {
+            transform: translateY(-4px) scale(1.09);
+        }
+
+        .back-to-top:hover .lightning-ring {
+            transform: rotate(45deg);
+        }
+    }
+
+    .is-launching .lightning-bolt {
+        animation: bolt-launch 560ms cubic-bezier(.22, .7, .28, 1);
+    }
+
+    .back-to-top.is-launching .lightning-ring {
+        animation: lightning-mark-spin var(--mark-period) linear infinite,
+                   ring-recoil 520ms ease-out;
+    }
+}
+@keyframes bolt-launch {
+    15% { transform: translateY(24%) scale(1.18, .68); }
+    35% { transform: translateY(-120%) scale(.8, 1.6); opacity: 1; }
+    48% { transform: translateY(-240%) scale(.3, .8); opacity: 0; }
+    49% { transform: translateY(50%) scale(.4); opacity: 0; }
+    78% { transform: translateY(-8%) scale(1.14); opacity: 1; }
+}
+
+@keyframes ring-recoil {
+    0%, 100% { scale: 1; }
+    16% { scale: .88; }
+    42% { scale: 1.12; }
+    72% { scale: .98; }
 }
 
 @keyframes lightning-mark-spin {
-    to { transform: rotate(1turn); }
+    to { rotate: 1turn; }
 }

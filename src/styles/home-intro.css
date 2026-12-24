@@ -22,8 +22,6 @@ html:has(#sound-choice[open]) {
 }
 
 #sound-choice .lightning-mark {
-    position: relative;
-    inset: auto;
     width: clamp(70px, 14vmin, 120px);
 }
 

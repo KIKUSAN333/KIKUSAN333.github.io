@@ -26,7 +26,7 @@ const { title } = Astro.props;
     <ClientRouter />
 </head>
 
-<body>
+<body id="top">
 
     <Header />
 
@@ -35,12 +35,27 @@ const { title } = Astro.props;
     </main>
 
     <Footer />
-    <LightningMark />
+    <a class="back-to-top" href="#top" aria-label="ページの先頭に戻る" title="ページの先頭に戻る">
+        <LightningMark />
+    </a>
     <PageTransition />
 
     <script>
         import "../scripts/home-intro";
         import "../scripts/smooth-scroll";
+
+        document.addEventListener("astro:page-load", () => {
+            const link = document.querySelector<HTMLAnchorElement>(".back-to-top")!;
+            link.onclick = () => {
+                if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                link.classList.remove("is-launching");
+                void link.offsetWidth;
+                link.classList.add("is-launching");
+            };
+            link.onanimationend = (event) => {
+                if (event.animationName === "bolt-launch") link.classList.remove("is-launching");
+            };
+        });
     </script>
 </body>
 </html>
